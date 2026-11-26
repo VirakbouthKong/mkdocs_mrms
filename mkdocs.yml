@@ -1,0 +1,49 @@
+site_name: NBC Meeting Rooms Documentation
+site_description: Project documentation — System Analysis to Maintenance
+site_author: "Kong Virakbouth, IT Intern — BSG, IT Department"
+
+theme:
+  name: material
+  logo: images/logo.png
+  favicon: images/logo.png
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.integrate
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - 1. Project Overview: overview.md
+  - 2. System Analysis: analysis.md
+  - 3. System Design: design.md
+  - 4. Implementation: implementation.md
+  - 5. Testing: testing.md
+  - 6. Deployment: deployment.md
+  - 7. Maintenance & Support: maintenance.md
+  - 8. Timeline, Risks & Approval: timeline.md
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
