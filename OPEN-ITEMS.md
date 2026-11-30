@@ -1,0 +1,88 @@
+# Information Still Needed
+
+This file is **not** part of the website. It lists everything the documentation still needs.
+Write the answer under each item, or just send it to Claude, and the pages will be updated.
+
+Last checked: 27 Nov 2026
+
+---
+
+## A. Server and environment (ask IT)
+
+Pages: 8.2 Server Details, 5.4 Environments, 5.1 Technology Stack
+
+- [ ] **A1. Production server name / IP address**
+      Answer:
+- [ ] **A2. Operating system** (for example Ubuntu 24.04, Windows Server 2022)
+      Answer:
+- [ ] **A3. Web server** (for example Nginx, IIS, Apache)
+      Answer:
+- [ ] **A4. Address staff will use** (for example https://mrms.nbc.gov.kh)
+      Answer:
+- [ ] **A5. HTTPS certificate** (who gives it, internal or public)
+      Answer:
+- [ ] **A6. Database server** (same machine as the API, or a separate one?)
+      Answer:
+- [ ] **A7. Backup location** (where daily backups are saved)
+      Answer:
+- [ ] **A8. Test (UAT) server**: is there one? If yes, its address and set-up
+      Answer:
+
+## B. Dates (you and LY Rithy)
+
+Page: 10.1 Project Timeline
+
+- [ ] **B1. Start date of System Analysis**
+      Answer:
+- [ ] **B2. Start date of System Design**
+      Answer:
+- [ ] **B3. End date of Implementation (Phase 1)**
+      Answer:
+- [ ] **B4. End date of Testing**
+      Answer:
+- [ ] **B5. UAT start and end dates**
+      Answer:
+- [ ] **B6. Go-live (deployment) date**
+      Answer:
+- [ ] **B7. Phase 2 start and end dates** (or "not planned yet")
+      Answer:
+- [ ] **B8. Your internship end date** (section 2.9 says Phase 1 fits inside the internship)
+      Answer:
+
+## C. Things to confirm with LY Rithy
+
+- [ ] **C1. Phase 1 / Phase 2 split** (section 2.8). Is the list correct?
+      Answer:
+- [ ] **C2. Current process (As-Is)** (sections 1.1, 2.1, 2.2). Today staff book by phone, chat or a shared sheet. Is this true at NBC? Anything to add?
+      Answer:
+- [ ] **C3. The 6 meeting rooms** (section 2.1). The names, buildings, floors, seats and Shared/Private were taken from the demo data. Are they correct? Are there more rooms?
+      Answer:
+- [ ] **C4. Department name**. The site says "Business Support Group (BSG), IT Department". Is that correct?
+      Answer:
+- [ ] **C5. Who users contact for help** (bugs, forgotten password, no Pitika for an office). Section 9 says "BSG". Name, phone or Telegram group?
+      Answer:
+- [ ] **C6. Maintenance frequencies** (section 9): daily backup, weekly monitoring, monthly security updates, package updates every 3 months. OK?
+      Answer:
+
+## D. Pictures you need to make
+
+- [ ] **D1. Use case diagram** (section 2.7). The page still says "will be added here". Make it in draw.io like your ERDs, export it as PNG and put it in `docs/images/`.
+- [ ] **D2. Screenshot: a confirmed booking** with **Show door pass**, **Add to calendar** and **ប័ណ្ណស្នើ (Word)** (for User Manual 7.2.3).
+- [ ] **D3. Screenshot: the Cancel booking box** with **Yes, cancel booking** / **Keep it** (for User Manual 7.2.4).
+- [x] **D4. Screenshots of the Room owner and Admin pages.** Done 29 Nov 2026: screenshots 18 to 36 are in the User Manual (7.3 to 7.7). Section 5.5 (Implementation) still shows only Booker, Pitika and IT: add some of the new ones there if you want.
+- [ ] **D5. More photos of Stung Siem Reap** (only the door sign so far).
+- [ ] **D6. Screenshot 04 (Meeting details)** shows real Gmail addresses in "Invite by email". Retake it with demo addresses (for example `sokha@nbc.example`), or confirm it is OK to show.
+
+## E. Filled in during testing (you)
+
+- [ ] **E1. Automated test results** (section 6.2): date of the last run and pass/fail for each suite. Claude can run them for you.
+- [ ] **E2. Test case results** TC-01 to TC-33 (section 6.3): Pass or Fail, and the date.
+- [ ] **E3. Bugs found** (section 6.4).
+- [ ] **E4. Signatures and dates** in 10.4 Approval (after LY Rithy approves).
+
+## F. Git
+
+- [ ] **F1. Git remote address** (GitHub, GitLab or a company server) to push the documentation to.
+      Answer:
+- [ ] **F2. Make the mock-up images smaller?** They are 13 MB of the 24 MB site. Claude can make lighter copies (yes / no).
+      Answer:

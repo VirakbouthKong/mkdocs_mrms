@@ -1,0 +1,187 @@
+/* System colours, taken from the MRMS dashboard (admin_dashboard/src/styles/main.css) */
+:root {
+  --md-primary-fg-color: #991b1b;        /* --color-crimson */
+  --md-primary-fg-color--light: #b3332b; /* --color-crimson-fill (dark theme) */
+  --md-primary-fg-color--dark: #7f1d1d;  /* --color-crimson-deep */
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #7f1d1d;
+  --md-accent-fg-color--transparent: rgba(153, 27, 27, 0.1);
+}
+
+/* Top bar: the dashboard's sidebar colour (--color-rail) */
+.md-header,
+.md-tabs {
+  background-color: #260707;
+}
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #230808;            /* --color-rail in the dashboard's night theme */
+}
+
+/* Night theme: lighter red for links so they stay readable */
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #f2766d;         /* --color-crimson in the dashboard's night theme */
+  --md-accent-fg-color: #f2766d;
+  --md-accent-fg-color--transparent: rgba(242, 118, 109, 0.1);
+}
+
+/* Room photo galleries: same frame for every photo, 3 per row */
+.md-typeset .room-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 0.6rem 0 1.6rem;
+}
+
+.md-typeset .room-gallery figure {
+  width: 100%;
+  margin: 0;
+}
+
+.md-typeset .room-gallery a {
+  display: block;
+  width: 100%;
+}
+
+.md-typeset .room-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.3rem;
+  box-shadow: var(--md-shadow-z1);
+}
+
+.md-typeset .room-gallery figcaption {
+  margin: 0.4rem 0 0;
+  max-width: none;
+  font-size: 0.68rem;
+  font-style: normal;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Phones: 2 per row */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .room-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Remove the line break placed between photo and caption */
+.md-typeset .room-gallery figure br {
+  display: none;
+}
+
+/* Screenshots: 2 per row, whole screen shown (no crop) */
+.md-typeset .room-gallery.screens {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.md-typeset .room-gallery.screens img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--md-default-fg-color--lightest);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .room-gallery.screens {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sidebar colours (light theme, then night theme) ---------- */
+:root {
+  --nav-card-bg: #faf6f4;
+  --nav-card-line: #ece2dd;
+  --nav-hover-bg: #f3e6e2;
+  --nav-hover-fg: #7f1d1d;
+  --nav-active-bg: #991b1b;
+  --nav-accent: #991b1b;      /* titles and the open section */
+  --nav-branch: #e3c2be;      /* line beside sub-pages */
+}
+[data-md-color-scheme="slate"] {
+  --nav-card-bg: hsla(0, 0%, 100%, .03);
+  --nav-card-line: hsla(0, 0%, 100%, .08);
+  --nav-hover-bg: #2e1b1f;
+  --nav-hover-fg: #f2766d;
+  --nav-active-bg: #b3332b;
+  --nav-accent: #f2766d;
+  --nav-branch: #5c2a2c;
+}
+
+/* ---------- Left sidebar: card with the list of pages ---------- */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background: var(--nav-card-bg);
+    border: 1px solid var(--nav-card-line);
+    border-radius: 12px;
+    margin-top: 1.2rem;
+    padding: .5rem .4rem;
+  }
+  .md-nav--primary > .md-nav__title {
+    box-shadow: none;
+    background: transparent;
+  }
+  /* Sub-pages are always open, so the arrow is not needed on a computer */
+  .md-nav--primary .md-nav__container > label.md-nav__link {
+    display: none;
+  }
+  /* Sub-pages (e.g. Data Dictionary under 3. System Design) */
+  .md-nav--primary .md-nav[data-md-level="1"] {
+    margin: .1rem 0 .2rem .9rem;
+    border-left: 2px solid var(--nav-branch);
+  }
+}
+.md-nav--primary > .md-nav__title {
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--nav-accent);
+}
+.md-nav--primary .md-nav__link {
+  padding: .3rem .6rem;
+  border-radius: 8px;
+  transition: background .15s, color .15s;
+}
+.md-nav--primary .md-nav__link:hover {
+  background: var(--nav-hover-bg);
+  color: var(--nav-hover-fg);
+}
+/* A page that has sub-pages: page link and its arrow side by side */
+.md-nav--primary .md-nav__container {
+  padding: 0;
+  background: none !important;
+}
+.md-nav--primary .md-nav__container > a.md-nav__link {
+  flex-grow: 1;
+}
+/* The open page: solid red */
+.md-nav--primary .md-nav__item--active > a.md-nav__link,
+.md-nav--primary .md-nav__item--active > .md-nav__container > a.md-nav__link--active {
+  background: var(--nav-active-bg);
+  color: #fff !important;
+  font-weight: 600;
+}
+/* On a sub-page, its parent page is shown in red text */
+.md-nav--primary .md-nav__item--active > .md-nav__container > a.md-nav__link:not(.md-nav__link--active) {
+  color: var(--nav-accent);
+  font-weight: 600;
+}
+
+/* ---------- Right sidebar: "On this page" ---------- */
+.md-nav--secondary > .md-nav__title {
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--nav-accent);
+  box-shadow: none;
+  background: transparent;
+}
+.md-nav--secondary .md-nav__link--active {
+  color: var(--nav-accent);
+  font-weight: 600;
+}

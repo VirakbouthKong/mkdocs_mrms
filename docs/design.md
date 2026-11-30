@@ -1,84 +1,290 @@
 # 3. System Design
 
-## 3.1 Architecture
+## 3.1 Entity Relationship Diagram (ERD)
 
-The system is a three-tier web application on the internal network.
+The database has 29 tables, shown in two diagrams. Click a diagram to see it full size. Every column is described in [section 4, Data Dictionary](data-dictionary.md).
 
-```mermaid
-flowchart LR
-    U[Staff browser<br/>desktop / mobile] -->|HTTPS| A[Web app server<br/>business logic, auth, conflict check]
-    A --> D[(Database<br/>users, rooms, bookings, audit log)]
-    A -->|SMTP| M[Mail server<br/>confirmations, reminders]
-```
+### Rooms, users and organisation
+
+Offices, buildings, floors and rooms; users, their roles, positions, departments and divisions; and the request slip settings.
+
+<figure markdown="span">
+  ![ERD: rooms, users and organisation](images/erd/User_Room_Final.drawio.png)
+  <figcaption>ERD 1: rooms, users and organisation (source: <a href="../images/User_Room_Final.drawio">User_Room_Final.drawio</a>)</figcaption>
+</figure>
+
+### Bookings
+
+Bookings and their sessions, reviews, rejections, door passes, participants, request slip signers and files; food orders and IT tickets; and the lists the Admin keeps.
+
+<figure markdown="span">
+  ![ERD: bookings](images/erd/Booking.jpg)
+  <figcaption>ERD 2: bookings, food and IT (source: <a href="../images/Booking.drawio">Booking.drawio</a>)</figcaption>
+</figure>
+
+### How to read the diagrams
+
+| Mark | Meaning |
+| --- | --- |
+| PK | Primary key |
+| FK | Foreign key: points to a row in another table |
+| UQ | Unique: no two rows may have the same value |
+| `?` | The column may be empty |
+| enum | One of a fixed set of values |
+| json | Structured data stored in one column |
+
+`catering_packages` and `it_services` have no foreign keys. When a booking is sent, the chosen items are copied into the food order and IT ticket (`packages` and `requested_items`), so renaming or turning off an item later does not change old bookings. `public_holidays` is checked by date only, to warn the booker.
+
+## 3.2 System Architecture
+
+The system is a web application on the internal network. The dashboard runs in the browser and calls the API, which keeps all the rules and the data.
 
 | Layer | Component | Role |
 | --- | --- | --- |
-| Presentation | Web browser (desktop and mobile) | Calendar, booking forms, admin pages |
-| Application | Web app server [framework to confirm] | Business logic, conflict check, authentication, email |
-| Data | Relational database [DBMS to confirm] | Users, rooms, bookings, audit log |
-| External | Mail server (SMTP) | Confirmation and reminder emails |
+| Presentation | Admin dashboard (Vue 3) in the browser | Pages for Staff, Pitika, room owner, IT and Admin |
+| Application | API server (Python, FastAPI) | Sign-in, permissions, clash checks, approval routes, door pass, request slip |
+| Data | MySQL database | Users, rooms, bookings, food and IT |
+| Files | Folders on the server | Room photos (public); profile photos, signatures and booking files (private) |
+| Background | Expiry job | Every minute, rejects bookings still waiting when their first session starts |
 
-## 3.2 User Roles and Permissions
+The system sends no email or other notifications in this version. People see changes when they open a booking.
 
-| Action | User | Admin |
+## 3.3 Context Diagram and Flowcharts
+
+Click a diagram to see it full size.
+
+### Context diagram
+
+The system and the people and services it exchanges information with.
+
+<figure markdown="span">
+  ![Context diagram](images/flowcharts/1.MRBS_Contextual%20Diagram.png)
+  <figcaption>Context diagram</figcaption>
+</figure>
+
+### Booking flowchart
+
+From viewing a room and sending a request, through the Pitika's review, to food and IT setup and the final notice to the booker.
+
+<figure markdown="span">
+  ![Booking flowchart](images/flowcharts/2.MRBS_Flowchart.png)
+  <figcaption>Booking flowchart</figcaption>
+</figure>
+
+### Private room flow
+
+The extra steps when a booking is for someone else's private room: after the Pitika approves, the room owner decides.
+
+<figure markdown="span">
+  ![Private room flow](images/flowcharts/3.MRBS_Optional_For_Private.png)
+  <figcaption>Private room flow</figcaption>
+</figure>
+
+!!! note "Reading these diagrams"
+    These diagrams show the full intended process. Version 1 of the system differs in a few points:
+
+    - **Names:** "MRBS" is the earlier name of MRMS. "Pityka" is the Pitika, and "Business" is the staff member who books the room.
+    - **Notifications:** version 1 sends no notifications. The notification steps are planned for Phase 2 ([section 2.8](analysis.md#28-phase-1-and-phase-2-features)). Until then, people see each change when they open the booking.
+    - **Food:** the Pitika's approval approves the booking and its food together; there is no separate catering step.
+    - **Also in version 1:** the door pass, an owner booking their own private room with no review (route R3), cancelling, and the system rejecting bookings that were not decided in time. See [section 2.6](analysis.md#26-approval-routes) and [section 3.4](#34-booking-statuses).
+
+## 3.4 Booking Statuses
+
+| Status | Shown as | Holds its time? | Final? |
+| --- | --- | --- | --- |
+| PENDING_PITIKA | Waiting for Pitika | Yes | No |
+| PENDING_OWNER | Waiting for the room owner | Yes | No |
+| CONFIRMED | Confirmed | Yes | No |
+| COMPLETED | Completed (worked out when read, never saved) | – | Yes |
+| REJECTED | Rejected | No | Yes |
+| CANCELLED | Cancelled | No | Yes |
+
+Only the booker or the Admin can cancel. A Pitika or room owner who does not want a booking rejects it instead. `SETUP_IN_PROGRESS` still exists for old bookings only; nothing new enters it.
+
+## 3.5 Roles and Permissions
+
+Every check runs on the server. A user who may not see a booking gets "not found".
+
+| Action | Staff | Room owner | Pitika | IT Lead | IT Staff | Admin |
+| --- | --- | --- | --- | --- | --- | --- |
+| See rooms and their schedule | Yes | Yes | Yes | Yes | Yes | Yes |
+| Send a booking; see, edit and cancel own bookings | Yes | Yes | Yes | Yes | Yes | Yes |
+| See any booking's details | – | Own rooms | Their province | Bookings with IT, their province | Assigned tickets | All |
+| Approve or reject step 1 | – | – | Their province | – | – | Backup |
+| Approve or reject step 2 | – | Own private rooms | – | – | – | Backup |
+| Cancel a booking that is not final | Own | – | – | – | – | Any |
+| Assign IT Staff, mark ready | – | – | – | Their province | – | – |
+| See the door pass | Own, when confirmed | Own rooms | Their province | – | – | All |
+| Download the request slip | Own, when confirmed | – | Their province | – | – | All |
+| Add or remove files | Own booking, until confirmed | – | – | – | – | – |
+| See food orders | – | – | Their province | – | – | All |
+| Manage rooms, users, holidays, food and IT lists | – | – | – | – | – | Yes |
+
+## 3.6 Main Screens
+
+| Role | Home page | Pages |
 | --- | --- | --- |
-| View rooms and calendar | Yes | Yes |
-| Create, edit, cancel own booking | Yes | Yes |
-| Edit or cancel any booking | No | Yes |
-| Manage rooms | No | Yes |
-| Manage users and roles | No | Yes |
-| View reports | No | Yes |
+| Staff | Find a room | Find a room, Room details, Book a room (4 steps: Schedule, Meeting details, Food & IT, Review), My bookings |
+| Pitika | To review | To review (Waiting, Approved, Rejected), Bookings, Food list, Room availability |
+| Room owner | To review | To review, Bookings |
+| IT Lead | IT setup | IT setup (To assign, In progress, Ready) |
+| IT Staff | My tasks | My tasks (read only) |
+| Admin | Rooms | Rooms, Offices, Buildings, Floors, Room types, Equipment; Departments, Divisions, Positions, Users, Roles; Public holidays, Catering packages, IT services, Request slip; Bookings, Food list, Room availability |
 
-## 3.3 Booking Workflow
+Every user also has **My profile**, for their password, profile photo and signature. A user with several roles sees the pages of all of them.
 
-```mermaid
-flowchart LR
-    A[Log in] --> B[Pick room and time]
-    B --> C{Slot free?}
-    C -- yes --> D[Save booking]
-    D --> E[Email confirmation]
-    D -. logged in audit .-> F[(Audit log)]
-    C -- no --> G[Show conflict]
-    G -- pick another slot --> B
-```
+### UI mock-ups
 
-If the chosen slot overlaps an existing booking, the user picks another slot; otherwise the booking is saved and a confirmation is emailed. Phase 2 adds an approval step for restricted rooms before the save.
+The Figma mock-ups designed before the build. Click a mock-up to see it full size.
 
-## 3.4 Data Model
+!!! note "Mock-ups and the real system"
+    The mock-ups show the planned design. The real system looks different and follows the final requirements; for example, a private-room booking is reviewed by the Pitika first and then the room owner. Screenshots of the real system are in [section 5.5](implementation.md#55-screens-of-the-built-system).
 
-```mermaid
-erDiagram
-    USERS ||--o{ BOOKINGS : makes
-    ROOMS ||--o{ BOOKINGS : has
-    BOOKINGS ||--o{ BOOKING_ATTENDEES : invites
-    USERS ||--o{ BOOKING_ATTENDEES : attends
-    USERS ||--o{ AUDIT_LOGS : performs
-```
+#### Booker: shared rooms
 
-| Table | Key fields | Notes |
-| --- | --- | --- |
-| users | user_id (PK), staff_id, full_name, email, department, role, is_active | Role = User or Admin |
-| rooms | room_id (PK), name, location, capacity, facilities, is_active | Facilities e.g. projector, TV, whiteboard |
-| bookings | booking_id (PK), room_id (FK), user_id (FK), title, start_time, end_time, status, created_at | Status = Confirmed, Cancelled (Pending in Phase 2) |
-| booking_attendees | booking_id (FK), user_id (FK) | Who is invited |
-| audit_logs | log_id (PK), user_id (FK), action, booking_id, timestamp | Every create, edit, cancel |
+<div class="room-gallery screens" markdown>
 
-## 3.5 Main Screens
+<figure markdown="span">
+  ![Find a meeting room](images/mockup_ui/01-find-a-meeting-room.png){ loading=lazy }
+  <figcaption>Find a meeting room</figcaption>
+</figure>
 
-1. Login
-2. Dashboard: today's bookings and my upcoming bookings
-3. Calendar: rooms by day / week, free slots highlighted
-4. New / edit booking form
-5. My bookings
-6. Admin: rooms, users, reports
+<figure markdown="span">
+  ![Room details and today's free times](images/mockup_ui/02-room-details.png){ loading=lazy }
+  <figcaption>Room details and today's free times</figcaption>
+</figure>
 
-## 3.6 Business Rules
+<figure markdown="span">
+  ![Book a room: choose the schedule](images/mockup_ui/03-book-a-meeting-room.png){ loading=lazy }
+  <figcaption>Book a room: choose the schedule</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Booking receipt with the door pass](images/mockup_ui/04-booking-receipt.png){ loading=lazy }
+  <figcaption>Booking receipt with the door pass</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![My bookings, with each booking's progress](images/mockup_ui/05-my-bookings.png){ loading=lazy }
+  <figcaption>My bookings, with each booking's progress</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Booking details](images/mockup_ui/06-booking-details.png){ loading=lazy }
+  <figcaption>Booking details</figcaption>
+</figure>
+
+</div>
+
+#### Booker: private rooms
+
+<div class="room-gallery screens" markdown>
+
+<figure markdown="span">
+  ![Other private rooms and their owners](images/mockup_ui/07-other-private-rooms.png){ loading=lazy }
+  <figcaption>Other private rooms and their owners</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Private room details](images/mockup_ui/08-room-details-private-room.png){ loading=lazy }
+  <figcaption>Private room details</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Book a private room](images/mockup_ui/09-book-a-private-room.png){ loading=lazy }
+  <figcaption>Book a private room</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Booking receipt for a private room](images/mockup_ui/10-booking-receipt-private-room.png){ loading=lazy }
+  <figcaption>Booking receipt for a private room</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Private room booking details](images/mockup_ui/11-booking-details-private-room.png){ loading=lazy }
+  <figcaption>Private room booking details</figcaption>
+</figure>
+
+</div>
+
+#### Pitika
+
+<div class="room-gallery screens" markdown>
+
+<figure markdown="span">
+  ![Review requests](images/mockup_ui/12-review-requests.png){ loading=lazy }
+  <figcaption>Review requests</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Review one booking request](images/mockup_ui/13-review-booking-request.png){ loading=lazy }
+  <figcaption>Review one booking request</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Room availability for the day](images/mockup_ui/14-room-availability.png){ loading=lazy }
+  <figcaption>Room availability for the day</figcaption>
+</figure>
+
+</div>
+
+#### Room owner
+
+<div class="room-gallery screens" markdown>
+
+<figure markdown="span">
+  ![Private room requests](images/mockup_ui/15-private-room-requests.png){ loading=lazy }
+  <figcaption>Private room requests</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Room owner review](images/mockup_ui/16-room-owner-review.png){ loading=lazy }
+  <figcaption>Room owner review</figcaption>
+</figure>
+
+</div>
+
+#### IT support
+
+<div class="room-gallery screens" markdown>
+
+<figure markdown="span">
+  ![IT support queue](images/mockup_ui/17-it-support-queue.png){ loading=lazy }
+  <figcaption>IT support queue</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Assign IT Staff](images/mockup_ui/18-assign-it-staff.png){ loading=lazy }
+  <figcaption>Assign IT Staff</figcaption>
+</figure>
+
+</div>
+
+#### Admin
+
+<div class="room-gallery screens" markdown>
+
+<figure markdown="span">
+  ![Add a meeting room](images/mockup_ui/19-add-meeting-room.png){ loading=lazy }
+  <figcaption>Add a meeting room</figcaption>
+</figure>
+
+</div>
+
+## 3.7 Key Business Rules
+
+The full list is in the Room Booking API Requirements (v3). These are the rules that shape the design most.
 
 | ID | Rule |
 | --- | --- |
-| BR-01 | Two confirmed bookings for the same room cannot overlap: a new booking is rejected if `new.start < existing.end` and `new.end > existing.start` |
-| BR-02 | End time must be after start time |
-| BR-03 | Bookings cannot be made in the past |
-| BR-04 | Bookings only within working hours [hours to confirm] |
-| BR-05 | Only the owner or an admin can edit or cancel a booking |
-| BR-06 | Cancelled bookings are kept for history, not deleted |
+| BR-SCH-01 | Every session fits inside the room's own opening and closing time |
+| BR-SCH-02 | A session is at least 15 minutes long |
+| BR-SCH-04 | Two sessions in the same room clash when new start < other end and new end > other start; back-to-back sessions are allowed |
+| BR-SCH-05 | Waiting bookings hold their time too; rejected and cancelled ones do not |
+| BR-SCH-08 | Clash checks run on the server in one transaction that locks the room |
+| BR-SCH-10 | At most 20 sessions per booking, and none more than 90 days ahead |
+| BR-PRV-01 | Another person's private-room booking is shown only as "Reserved (Private Session)" |
+| BR-APR-02 | Rejecting always needs a reason |
+| BR-DP-02 | The door pass is made when the booking is confirmed and ends with the last session |
+| BR-EDT-03 | The room, sessions, food and IT cannot be changed after sending; cancel and book again |
+| BR-IT-06 | If IT is not ready when the first session starts, the setup is missed; the booking stays confirmed |

@@ -2,14 +2,32 @@
 
 ## Run it locally
 
-```bash
-pip install mkdocs-material
-mkdocs serve          # open http://127.0.0.1:8000
+Run these from the `mkdocs-MRMS` folder. MkDocs is installed in a virtual environment (`.venv`) in this folder, not system-wide, so activate it first.
+
+First time only, create the environment and install the packages:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
+
+After that, activate the environment and start the server:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+mkdocs serve          # open http://127.0.0.1:8010
+```
+
+On macOS or Linux, activate with `source .venv/bin/activate` instead.
+
+If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then try again.
 
 ## Build a static site
 
-```bash
+With the environment activated:
+
+```powershell
 mkdocs build          # output goes to ./site
 ```
 

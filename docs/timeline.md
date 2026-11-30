@@ -1,28 +1,51 @@
-# 8. Timeline, Risks and Approval
+# 10. Timeline, Risks and Approval
 
-## 8.1 Project Timeline
+## 10.1 Project Timeline
+
+Dates up to 26 November 2026 come from the project's Git history and requirement files. Later dates are still to be agreed.
 
 | Stage | Main output | Start | End |
 | --- | --- | --- | --- |
-| System analysis | Requirements, Phase 1/2 split | [date] | [date] |
-| System design | Architecture, data model, screens | [date] | [date] |
-| Implementation (Phase 1) | Working system on test server | [date] | [date] |
-| Testing and UAT | Test results, UAT sign-off | [date] | [date] |
-| Deployment | Live system, user guide | [date] | [date] |
-| Phase 2 | Enhancements in [section 7.1](maintenance.md#71-phase-2-roadmap) | [date] | [date] |
+| System analysis | Room and user requirements; booking requirements, reviewed with LY Rithy on 2 Nov; requirements v3 | [to confirm] | 26 Nov 2026 |
+| System design | Room and user ERD; booking ERD; booking design; page designs and mock-ups | [to confirm] | 19 Nov 2026 |
+| Implementation (Phase 1) | Rooms and users API, admin dashboard, booking API, pages for every role | 22 Oct 2026 | [to confirm] |
+| Testing | Automated tests written with each feature (from 22 Oct); system testing with the test cases in [section 6.3](testing.md#63-test-cases) | 22 Oct 2026 | [to confirm] |
+| UAT | UAT sign-off by LY Rithy | [to confirm] | [to confirm] |
+| Deployment | Live system and User Manual | [to confirm] | [to confirm] |
+| Phase 2 | The features in [section 9.1](maintenance.md#91-phase-2-roadmap) | [to confirm] | [to confirm] |
 
-## 8.2 Risks
+## 10.2 Milestones
+
+| Date | Milestone |
+| --- | --- |
+| 22 Oct 2026 | Project started: API for rooms, places, organisation and users |
+| 26 Oct 2026 | Admin dashboard requirements approved; dashboard work started |
+| 2 Nov 2026 | Booking requirements reviewed with LY Rithy |
+| 3 Nov 2026 | Booking design (build specification) written |
+| 4 Nov 2026 | Booking API finished; Admin booking actions added |
+| 5–6 Nov 2026 | Pitika review pages; room owner and IT pages |
+| 13 Nov 2026 | Khmer request slip (ប័ណ្ណស្នើ) |
+| 16 Nov 2026 | Staff booking pages; files on a booking |
+| 17 Nov 2026 | Room availability page |
+| 19 Nov 2026 | IT setup made an add-on to a confirmed booking |
+| 20 Nov 2026 | Screenshots of the built system taken |
+| 26 Nov 2026 | Requirements v3; updated staff pages |
+
+## 10.3 Risks
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Requirements change during development | Delay | Freeze Phase 1 scope; new requests go to Phase 2 |
-| Internship ends before Phase 2 | Unfinished features | Document code and hand over to the BSG team |
-| Test or production server not ready | Delay in UAT or go-live | Request server access early |
-| Low user adoption | Old informal booking continues | Announce go-live, train users, retire the shared sheet |
+| Requirements change during development | Delay and rework | Every decision is logged in the requirements (v3); new requests go to Phase 2 |
+| Internship ends before Phase 2 | Unfinished features | The code, requirements, tests and this documentation are handed over ([section 9.2](maintenance.md#92-handover)) |
+| Test or production server not ready | Delay in UAT or go-live | Request server access early ([section 8.2](deployment.md#82-server-details)) |
+| A province has no active Pitika | New bookings there are refused | Check every province has a Pitika before go-live ([section 8.5](deployment.md#85-go-live-checklist)) |
+| Data loss | Bookings, signatures and files lost | Daily backups of the database and file folders, with a monthly restore test |
+| Low user adoption | Informal booking by phone and chat continues | Announce go-live, train each role, stop using the old shared sheet |
 
-## 8.3 Approval
+## 10.4 Approval
 
 | Role | Name | Signature | Date |
 | --- | --- | --- | --- |
 | Prepared by | Kong Virakbouth | | |
+| Prepared by | Mann Chealy | | |
 | Reviewed and approved by | LY Rithy | | |

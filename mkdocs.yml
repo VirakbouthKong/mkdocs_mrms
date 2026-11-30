@@ -1,24 +1,26 @@
 site_name: NBC Meeting Rooms Documentation
-site_description: Project documentation — System Analysis to Maintenance
-site_author: "Kong Virakbouth, IT Intern — BSG, IT Department"
+site_description: Project documentation for the NBC Meeting Room Management System (MRMS), from System Analysis to Maintenance
+site_author: "Kong Virakbouth, Mann Chealy — BSG, IT Department"
+dev_addr: 127.0.0.1:8010
 
 theme:
   name: material
   logo: images/logo.png
   favicon: images/logo.png
   features:
-    - navigation.sections
     - navigation.top
-    - toc.integrate
+    - navigation.indexes
     - search.highlight
   palette:
     - scheme: default
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -28,22 +30,36 @@ nav:
   - 1. Project Overview: overview.md
   - 2. System Analysis: analysis.md
   - 3. System Design: design.md
-  - 4. Implementation: implementation.md
-  - 5. Testing: testing.md
-  - 6. Deployment: deployment.md
-  - 7. Maintenance & Support: maintenance.md
-  - 8. Timeline, Risks & Approval: timeline.md
+  - 4. Data Dictionary: data-dictionary.md
+  - 5. Implementation: implementation.md
+  - 6. Testing: testing.md
+  - 7. User Manual:
+      - user-manual.md
+      - 7.2 Staff: user-manual-staff.md
+      - 7.3 Pitika: user-manual-pitika.md
+      - 7.4 Room Owner: user-manual-room-owner.md
+      - 7.5 IT Lead: user-manual-it-lead.md
+      - 7.6 IT Staff: user-manual-it-staff.md
+      - 7.7 Administrator: user-manual-admin.md
+  - 8. Deployment: deployment.md
+  - 9. Maintenance & Support: maintenance.md
+  - 10. Timeline, Risks & Approval: timeline.md
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  - glightbox
 
 markdown_extensions:
+  - md_in_html
   - tables
   - admonition
   - attr_list
   - toc:
       permalink: true
+      title: On this page
   - pymdownx.tasklist:
       custom_checkbox: true
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences

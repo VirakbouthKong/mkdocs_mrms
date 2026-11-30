@@ -9,20 +9,23 @@ This site covers the Meeting Room Management System (MRMS) from System Analysis 
 | Project | Meeting Room Management System (MRMS) |
 | Department | Business Support Group (BSG), IT Department |
 | Project lead / reviewer | LY Rithy |
-| Prepared by | Kong Virakbouth, IT Intern |
+| Prepared by | Kong Virakbouth, Mann Chealy |
 | Status | Draft for review |
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 26 Nov 2026 | Kong Virakbouth | First draft, all sections |
+| 0.2 | 27 Nov 2026 | Kong Virakbouth | All sections updated from the built system; ready for review |
 
 ## Contents
 
 1. [Project Overview](overview.md)
 2. [System Analysis](analysis.md)
 3. [System Design](design.md)
-4. [Implementation](implementation.md)
-5. [Testing](testing.md)
-6. [Deployment](deployment.md)
-7. [Maintenance & Support](maintenance.md)
-8. [Timeline, Risks & Approval](timeline.md)
+4. [Data Dictionary](data-dictionary.md)
+5. [Implementation](implementation.md)
+6. [Testing](testing.md)
+7. [User Manual](user-manual.md)
+8. [Deployment](deployment.md)
+9. [Maintenance & Support](maintenance.md)
+10. [Timeline, Risks & Approval](timeline.md)

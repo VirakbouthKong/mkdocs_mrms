@@ -1,14 +1,37 @@
-# 7. Maintenance and Support
+# 9. Maintenance and Support
 
 | Area | Activity | Frequency |
 | --- | --- | --- |
-| Backup | Full database backup; test a restore | Daily backup, monthly restore test |
-| Monitoring | Check server uptime, disk space and error logs | Weekly |
-| Security | Apply OS and framework security patches | Monthly or when released |
-| Issue handling | Users report bugs to BSG; logged, prioritised and fixed | As reported |
-| Change requests | New features reviewed and approved by LY Rithy before work | As requested |
-| Data housekeeping | Archive old bookings; keep audit logs per policy | Yearly |
+| Backup | Back up the database and the four file folders (room photos, profile photos, signatures, booking files); test a restore | Daily backup; monthly restore test |
+| Monitoring | Check the API health page (`/api/v1/health`), disk space for the file folders, and the error logs. The log shows a line from the expiry job every minute. | Weekly |
+| Security | Apply operating system, Python, MySQL and web server security updates | Monthly, or when released |
+| Updates | Update the Python and dashboard packages; run all automated tests before releasing | Every 3 months |
+| Master data | Add the next year's public holidays; keep rooms, owners, heads, Pitika and IT Staff up to date when people move | Yearly for holidays; when staff change |
+| Issue handling | Users report bugs to BSG; each is logged, given a priority and fixed | As reported |
+| Change requests | New features are reviewed and approved by LY Rithy before work starts | As requested |
 
-## 7.1 Phase 2 Roadmap
+Bookings and their files are kept; nothing is deleted automatically. Watch the disk space used by booking files as the years go by.
 
-After Phase 1 is stable in production, Phase 2 adds booking reports and export, recurring bookings, the approval workflow for restricted rooms, email reminders, and optional Outlook / calendar sync and room check-in.
+## 9.1 Phase 2 Roadmap
+
+These features are not in version 1 ([section 2.8](analysis.md#28-phase-1-and-phase-2-features)). They can be added once Phase 1 is stable in production:
+
+- Notifications by email or Telegram
+- Reports, charts and an audit log
+- Changing the room, date or time of a sent booking
+- A backup approver among room owners
+- Office closures and room repair dates
+- A door pass linked to a real door lock
+
+## 9.2 Handover
+
+Everything the next developer needs is in the project:
+
+| What | Where |
+| --- | --- |
+| Source code | `meeting_room_api` (API) and `meeting_room_api/admin_dashboard` (dashboard), in Git |
+| Requirements | `docs/superpowers/specs/2026-11-26-room-booking-api-requirements-v3.md` (the current version) |
+| Design notes | The other files in `docs/superpowers/specs/` |
+| How to run it | `run.bat` starts MySQL, applies migrations, adds the roles and first Admin, and starts the API. `npm run dev` starts the dashboard. |
+| Tests | `pytest` for the API; `npm run test:unit` and `npm run test:e2e` for the dashboard ([section 6.2](testing.md#62-automated-tests)) |
+| This documentation | `mkdocs-MRMS`; run `mkdocs serve` to view it |
