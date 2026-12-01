@@ -1,2 +1,53 @@
-mkdocs-material
-mkdocs-glightbox
+# Python packages needed to build the NBC Meeting Rooms documentation site.
+#
+# Needs Python 3.12 (3.10 or newer works). Install all of these with:
+#     pip install -r requirements.txt
+#
+# Versions are pinned to the set that is known to build this site, so everyone
+# (and the GitHub Pages build) gets the same result.
+
+# ---------------------------------------------------------------------------
+# Main packages: the ones this project uses directly
+# ---------------------------------------------------------------------------
+mkdocs==1.6.1                    # The site generator: turns docs/*.md into a website
+mkdocs-material==9.8.2           # The "Material" theme: look, dark mode, search
+mkdocs-glightbox==0.5.3          # Click an image to open it full size (lightbox)
+pymdown-extensions==13.1.2       # Extra Markdown: Mermaid diagrams, checkboxes, etc.
+Markdown==3.11.4                 # Markdown parser used by MkDocs
+Pygments==2.21.0                 # Colours code blocks
+
+# ---------------------------------------------------------------------------
+# Supporting packages: installed automatically by the ones above,
+# listed here so every install uses the same versions
+# ---------------------------------------------------------------------------
+# Used by MkDocs
+click==8.5.1                     # Command line (mkdocs serve / build)
+colorama==0.4.6                  # Coloured terminal output on Windows
+ghp-import==2.1.0                # "mkdocs gh-deploy" support
+Jinja2==3.1.6                    # Page templates
+MarkupSafe==3.0.4                # Safe HTML for Jinja2
+mergedeep==1.3.4                 # Merges config files
+mkdocs-get-deps==0.2.2           # Finds required plugins
+packaging==26.4                  # Version checks
+pathspec==1.1.1                  # File pattern matching
+platformdirs==4.14.8             # Finds system folders
+python-dateutil==4.0.0           # Date handling
+PyYAML==6.0.4                    # Reads mkdocs.yml
+pyyaml_env_tag==1.1              # Environment variables in mkdocs.yml
+watchdog==7.1.1                  # Reloads the page when you save a file
+
+# Used by the Material theme
+babel==2.19.0                    # Translations (search, dates)
+backrefs==8.3.1                  # Search text processing
+mkdocs-material-extensions==1.3.1 # Material icons and emoji
+paginate==0.5.7                  # Blog/page lists
+requests==2.34.2                 # Downloads (fonts, social cards)
+certifi==2026.11.20              # HTTPS certificates for requests
+charset-normalizer==3.5.3        # Text encoding for requests
+idna==3.20                       # Domain names for requests
+urllib3==2.8.0                   # HTTP for requests
+tzdata==2026.6                   # Time zone data
+
+# Used by glightbox
+selectolax==1.0.2                # Fast HTML parsing
+pillow==13.0.0                   # Image handling
