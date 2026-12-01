@@ -13,7 +13,7 @@ To solve this, the IT Department built the NBC Meeting Room Booking System, one 
 4. **Food and IT support requests:** Let staff request food and IT support (printers, projectors, internet) in the same booking.
 5. **Automatic documents:** Give each confirmed booking a door pass and a Khmer request slip (ប័ណ្ណស្នើ).
 6. **Full booking records:** Record who booked, reviewed, rejected or cancelled each booking, along with attendees and meeting type (conference, meeting or training).
-7. **Public holiday management:** Block bookings on public holidays and non-working days.
+7. **Public holiday management:** Warn the Pitika when a booking falls on a public holiday or non-working day.
 8. **Notifications:** Notify people by email, Telegram, calendar or alerts inside the system when a booking needs their action, changes or is coming up.
 The system then automatically notifies the requester and the IT lead.
 
