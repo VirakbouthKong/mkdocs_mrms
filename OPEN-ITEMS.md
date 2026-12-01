@@ -9,7 +9,7 @@ Last checked: 27 Nov 2026
 
 ## A. Server and environment (ask IT)
 
-Pages: 8.2 Server Details, 5.4 Environments, 5.1 Technology Stack
+Pages: 8.2 Server Details, 5.5 Environments, 5.1 Technology Stack
 
 - [ ] **A1. Production server name / IP address**
       Answer:
@@ -70,7 +70,7 @@ Page: 10.1 Project Timeline
 - [ ] **D1. Use case diagram** (section 2.7). The page still says "will be added here". Make it in draw.io like your ERDs, export it as PNG and put it in `docs/images/`.
 - [ ] **D2. Screenshot: a confirmed booking** with **Show door pass**, **Add to calendar** and **ប័ណ្ណស្នើ (Word)** (for User Manual 7.2.3).
 - [ ] **D3. Screenshot: the Cancel booking box** with **Yes, cancel booking** / **Keep it** (for User Manual 7.2.4).
-- [x] **D4. Screenshots of the Room owner and Admin pages.** Done 29 Nov 2026: screenshots 18 to 36 are in the User Manual (7.3 to 7.7). Section 5.5 (Implementation) still shows only Booker, Pitika and IT: add some of the new ones there if you want.
+- [x] **D4. Screenshots of the Room owner and Admin pages.** Done 29 Nov 2026: screenshots 18 to 36 are in the User Manual (7.3 to 7.7). Section 5.6 (Implementation) still shows only Booker, Pitika and IT: add some of the new ones there if you want.
 - [ ] **D5. More photos of Stung Siem Reap** (only the door sign so far).
 - [ ] **D6. Screenshot 04 (Meeting details)** shows real Gmail addresses in "Invite by email". Retake it with demo addresses (for example `sokha@nbc.example`), or confirm it is OK to show.
 

@@ -139,7 +139,7 @@ Every user also has **My profile**, for their password, profile photo and signat
 The Figma mock-ups designed before the build. Click a mock-up to see it full size.
 
 !!! note "Mock-ups and the real system"
-    The mock-ups show the planned design. The real system looks different and follows the final requirements; for example, a private-room booking is reviewed by the Pitika first and then the room owner. Screenshots of the real system are in [section 5.5](implementation.md#55-screens-of-the-built-system).
+    The mock-ups show the planned design. The real system looks different and follows the final requirements; for example, a private-room booking is reviewed by the Pitika first and then the room owner. Screenshots of the real system are in [section 5.6](implementation.md#56-screens-of-the-built-system).
 
 #### Booker: shared rooms
 

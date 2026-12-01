@@ -227,3 +227,149 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
+
+/* ---------- Project structure (5.2): folder trees drawn as cards ---------- */
+:root {
+  --ft-bg: #fdfbfa;
+  --ft-head-bg: #faf6f4;
+  --ft-line: #ece2dd;
+  --ft-branch: #dcc5c1;
+  --ft-dir: #991b1b;
+}
+[data-md-color-scheme="slate"] {
+  --ft-bg: hsla(0, 0%, 100%, .02);
+  --ft-head-bg: hsla(0, 0%, 100%, .04);
+  --ft-line: hsla(0, 0%, 100%, .08);
+  --ft-branch: #5c2a2c;
+  --ft-dir: #f2766d;
+}
+.md-typeset .file-tree {
+  margin: .8rem 0 1.6rem;
+  border: 1px solid var(--ft-line);
+  border-radius: 12px;
+  background: var(--ft-bg);
+  overflow: hidden;
+  font-size: .72rem;
+}
+.md-typeset .file-tree .ft-head {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  background: var(--ft-head-bg);
+  border-bottom: 1px solid var(--ft-line);
+}
+.md-typeset .file-tree .ft-tag {
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+[data-md-color-scheme="slate"] .md-typeset .file-tree .ft-tag {
+  background: var(--md-primary-fg-color--light);
+}
+.md-typeset .file-tree .ft-head code {
+  padding: 0;
+  background: none;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .file-tree ul {
+  margin: .5rem .6rem .6rem 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .file-tree li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  padding: .3rem .6rem .3rem 1.3rem;
+  line-height: 1.4;
+}
+/* Tree lines: one down the side, one across to each item */
+.md-typeset .file-tree li::before,
+.md-typeset .file-tree li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-color: var(--ft-branch);
+  border-style: solid;
+  border-width: 0;
+}
+.md-typeset .file-tree li::before {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1.5px;
+}
+.md-typeset .file-tree li:last-child::before {
+  bottom: auto;
+  height: calc(.3rem + .7em);
+}
+.md-typeset .file-tree li::after {
+  top: calc(.3rem + .7em);
+  width: .9rem;
+  border-top-width: 1.5px;
+}
+.md-typeset .file-tree .ft-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: var(--md-code-font-family);
+  white-space: nowrap;
+}
+.md-typeset .file-tree .ft-desc {
+  color: var(--md-default-fg-color--light);
+}
+/* Icons: folder in red, file in grey */
+.md-typeset .file-tree .ft-name::before {
+  content: "";
+  flex-shrink: 0;
+  width: .95rem;
+  height: .95rem;
+  background-color: currentColor;
+  -webkit-mask: var(--ft-icon) no-repeat center / contain;
+          mask: var(--ft-icon) no-repeat center / contain;
+}
+.md-typeset .file-tree .ft-dir {
+  --ft-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+}
+.md-typeset .file-tree .ft-file {
+  --ft-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E");
+}
+.md-typeset .file-tree .ft-dir .ft-name {
+  color: var(--ft-dir);
+  font-weight: 500;
+}
+.md-typeset .file-tree .ft-file .ft-name::before {
+  color: var(--md-default-fg-color--light);
+}
+/* Key items: bold name */
+.md-typeset .file-tree .ft-key .ft-name {
+  font-weight: 700;
+}
+/* "…" row: more items not listed */
+.md-typeset .file-tree .ft-more .ft-name {
+  color: var(--md-default-fg-color--lighter);
+  letter-spacing: .15em;
+}
+.md-typeset .file-tree .ft-more .ft-name::before {
+  display: none;
+}
+/* Phones: description under the name */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .file-tree li {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+  .md-typeset .file-tree .ft-desc {
+    padding-left: 1.4rem;
+    font-size: .66rem;
+  }
+}

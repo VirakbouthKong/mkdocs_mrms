@@ -2,17 +2,20 @@
 
 ## 1.1 Background
 
-Staff currently book meeting rooms informally, by phone, chat or a shared sheet. This leads to double bookings, rooms held but not used, and no clear record of who booked what. The project was started by LY Rithy in BSG to replace this with one web-based booking system.
+NBC staff currently book meeting rooms informally, by phone, chat or a paper booking sheet posted outside each meeting room. This leads to double bookings, rooms reserved but not used, and no clear record of bookings.
+To solve this, the IT Department built the NBC Meeting Room Booking System, one web-based platform for booking and managing meeting rooms across NBC.
 
-## 1.2 Objectives
+## 1.2 Key Objectives
 
-1. Let staff find a free room and book it themselves, from any computer or phone on the network.
-2. Prevent double bookings automatically.
-3. Send each booking to the right reviewer: the Pitika of the room's province, and the room owner for a private room.
-4. Let staff ask for food and IT support in the same booking.
-5. Give each confirmed booking a door pass and a Khmer request slip (ប័ណ្ណស្នើ).
-6. Keep a record of who booked, reviewed, rejected or cancelled each booking.
-7. Tell people by email or Telegram when a booking needs them or changes.
+1. **Self-service booking:** Let staff find a free room and book it themselves from any computer or phone on the NBC network, at Headquarters or any Branch.
+2. **No double bookings:** Prevent booking conflicts automatically.
+3. **Approval workflow:** Send each booking to the right reviewer for approval or rejection.
+4. **Food and IT support requests:** Let staff request food and IT support (printers, projectors, internet) in the same booking.
+5. **Automatic documents:** Give each confirmed booking a door pass and a Khmer request slip (ប័ណ្ណស្នើ).
+6. **Full booking records:** Record who booked, reviewed, rejected or cancelled each booking, along with attendees and meeting type (conference, meeting or training).
+7. **Public holiday management:** Block bookings on public holidays and non-working days.
+8. **Notifications:** Notify people by email, Telegram, calendar or alerts inside the system when a booking needs their action, changes or is coming up.
+The system then automatically notifies the requester and the IT lead.
 
 ## 1.3 Scope
 

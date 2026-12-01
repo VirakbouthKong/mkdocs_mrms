@@ -23,7 +23,88 @@
 | Version control | Git | |
 | Documentation | MkDocs with Material theme | This site |
 
-## 5.2 Modules
+## 5.2 Project Structure
+### **Inside backend**
+
+<div class="file-tree">
+<div class="ft-head"><span class="ft-tag">BackEnd</span><code>meeting_room_api/</code></div>
+<ul>
+<li class="ft-dir ft-key"><span class="ft-name">admin_dashboard/</span><span class="ft-desc">The dashboard (frontend)</span></li>
+<li class="ft-dir"><span class="ft-name">alembic/</span><span class="ft-desc">Database migrations</span></li>
+<li class="ft-dir ft-key"><span class="ft-name">app/</span><span class="ft-desc">The application (API)</span></li>
+<li class="ft-dir"><span class="ft-name">docker/mysql-init</span><span class="ft-desc">Creates the test database when MySQL first starts</span></li>
+<li class="ft-file"><span class="ft-name">pyproject.toml</span><span class="ft-desc">Settings for the test and lint tools</span></li>
+<li class="ft-file"><span class="ft-name">alembic.ini</span><span class="ft-desc">Settings for database migrations</span></li>
+<li class="ft-file"><span class="ft-name">.env.example</span><span class="ft-desc">Example settings file (copy to .env)</span></li>
+<li class="ft-file"><span class="ft-name">docker-compose.yml</span><span class="ft-desc">Runs the MySQL database in Docker</span></li>
+<li class="ft-file"><span class="ft-name">requirements.txt</span><span class="ft-desc">Python packages to install</span></li>
+<li class="ft-more"><span class="ft-name">…</span></li>
+</ul>
+</div>
+
+### **Inside backend/app/**
+
+<div class="file-tree">
+<div class="ft-head"><span class="ft-tag">BackEnd</span><code>meeting_room_api/app/</code></div>
+<ul>
+<li class="ft-dir"><span class="ft-name">__pycache__/</span><span class="ft-desc">Compiled Python files, made automatically (not in Git)</span></li>
+<li class="ft-dir"><span class="ft-name">assets/</span><span class="ft-desc">The NBC logo printed on the request slip</span></li>
+<li class="ft-dir"><span class="ft-name">constants/</span><span class="ft-desc">Fixed lists: roles, booking statuses, provinces</span></li>
+<li class="ft-dir"><span class="ft-name">models/</span><span class="ft-desc">The database tables (SQLAlchemy)</span></li>
+<li class="ft-dir"><span class="ft-name">routers/</span><span class="ft-desc">The API endpoints (/api/v1/...), one file per area</span></li>
+<li class="ft-dir"><span class="ft-name">schemas/</span><span class="ft-desc">What each request and answer must contain</span></li>
+<li class="ft-dir"><span class="ft-name">services/</span><span class="ft-desc">The business rules: checks, approvals, request slip...</span></li>
+<li class="ft-file"><span class="ft-name">__init__.py</span><span class="ft-desc">Marks app as a Python package (empty)</span></li>
+<li class="ft-file"><span class="ft-name">config.py</span><span class="ft-desc">Reads the settings from .env</span></li>
+<li class="ft-file"><span class="ft-name">db.py</span><span class="ft-desc">Connects to the MySQL database</span></li>
+<li class="ft-file"><span class="ft-name">errors.py</span><span class="ft-desc">Error codes and the standard error answer</span></li>
+<li class="ft-file"><span class="ft-name">expiry_runner.py</span><span class="ft-desc">Rejects waiting bookings when they start, every minute</span></li>
+<li class="ft-file ft-key"><span class="ft-name">main.py</span><span class="ft-desc">Starts the API and loads every router</span></li>
+<li class="ft-file"><span class="ft-name">middleware.py</span><span class="ft-desc">Gives every request an ID for the logs</span></li>
+<li class="ft-file"><span class="ft-name">security.py</span><span class="ft-desc">Passwords, sign-in tokens and role checks</span></li>
+</ul>
+</div>
+
+### **Inside frontend**
+
+<div class="file-tree">
+<div class="ft-head"><span class="ft-tag">FrontEnd</span><code>meeting_room_api/admin_dashboard/</code></div>
+<ul>
+<li class="ft-dir"><span class="ft-name">e2e/</span><span class="ft-desc">Browser tests (Playwright)</span></li>
+<li class="ft-dir"><span class="ft-name">public/</span><span class="ft-desc">Files served as they are: the NBC logo</span></li>
+<li class="ft-dir ft-key"><span class="ft-name">src/</span><span class="ft-desc">The application (dashboard)</span></li>
+<li class="ft-file"><span class="ft-name">index.html</span><span class="ft-desc">The page that loads the app</span></li>
+<li class="ft-file"><span class="ft-name">package.json</span><span class="ft-desc">Packages and commands (npm run dev, npm run build)</span></li>
+<li class="ft-file"><span class="ft-name">vite.config.ts</span><span class="ft-desc">Settings for the development server and build</span></li>
+<li class="ft-file"><span class="ft-name">tsconfig.json</span><span class="ft-desc">Settings for TypeScript</span></li>
+<li class="ft-file"><span class="ft-name">.env.example</span><span class="ft-desc">Example settings file: the API address</span></li>
+<li class="ft-more"><span class="ft-name">…</span></li>
+</ul>
+</div>
+
+### **Inside frontend/src/**
+
+<div class="file-tree">
+<div class="ft-head"><span class="ft-tag">FrontEnd</span><code>meeting_room_api/admin_dashboard/src/</code></div>
+<ul>
+<li class="ft-dir"><span class="ft-name">__tests__/</span><span class="ft-desc">Unit tests (Vitest)</span></li>
+<li class="ft-dir"><span class="ft-name">api/</span><span class="ft-desc">Calls to the backend API, one file per area</span></li>
+<li class="ft-dir"><span class="ft-name">assets/</span><span class="ft-desc">Images: the Background picture on the sign-in screen</span></li>
+<li class="ft-dir"><span class="ft-name">components/</span><span class="ft-desc">Parts used on several pages: booking details....</span></li>
+<li class="ft-dir"><span class="ft-name">composables/</span><span class="ft-desc">Reusable page logic: live refresh, confirm boxes...</span></li>
+<li class="ft-dir"><span class="ft-name">layouts/</span><span class="ft-desc">The frame around every page: side menu and top bar</span></li>
+<li class="ft-dir"><span class="ft-name">router/</span><span class="ft-desc">Page addresses and which roles may open each page</span></li>
+<li class="ft-dir"><span class="ft-name">stores/</span><span class="ft-desc">Data shared while the app is open: the signed-in user</span></li>
+<li class="ft-dir"><span class="ft-name">styles/</span><span class="ft-desc">NBC colours, fonts and Tailwind setup</span></li>
+<li class="ft-dir"><span class="ft-name">test-utils/</span><span class="ft-desc">Shared helpers for the unit tests</span></li>
+<li class="ft-dir"><span class="ft-name">utils/</span><span class="ft-desc">Small helpers: labels, dates, file formats, icons</span></li>
+<li class="ft-dir"><span class="ft-name">views/</span><span class="ft-desc">The pages: one file per page, such as Rooms or Review</span></li>
+<li class="ft-file"><span class="ft-name">App.vue</span><span class="ft-desc">The top-level component that holds every page</span></li>
+<li class="ft-file ft-key"><span class="ft-name">main.ts</span><span class="ft-desc">Starts the app: loads the styles, router and stores</span></li>
+</ul>
+</div>
+
+## 5.3 Modules
 
 Every module is in Phase 1. The API code is in `meeting_room_api/app`, and the dashboard in `meeting_room_api/admin_dashboard`.
 
@@ -44,7 +125,7 @@ Every module is in Phase 1. The API code is in `meeting_room_api/app`, and the d
 | Public holidays | Holiday list; a warning when booking on a holiday | `routers/public_holidays.py` |
 | Notifications | Email and Telegram messages when a booking needs someone or changes (FR-25). **Not built yet.** Each user's email choice is already saved (`email_notifications`). | – |
 
-## 5.3 Development Standards
+## 5.4 Development Standards
 
 These are the standards the code follows.
 
@@ -59,7 +140,7 @@ These are the standards the code follows.
 - **Tests and checks:** each business rule has at least one automated test. Ruff, ESLint and the TypeScript type check are used to keep the code clean.
 - **Git:** every change is committed with a clear message.
 
-## 5.4 Environments
+## 5.5 Environments
 
 | Environment | Purpose | Set-up |
 | --- | --- | --- |
@@ -67,7 +148,7 @@ These are the standards the code follows.
 | Test (UAT) | Testing and user acceptance | [to confirm] |
 | Production | Live system for all staff, after approval | [to confirm] |
 
-## 5.5 Screens of the Built System
+## 5.6 Screens of the Built System
 
 Screenshots of the real system as built on 20 November 2026, using demo data. Click any screenshot to see it full size. The earlier UI mock-ups are in [section 3.6](design.md#36-main-screens).
 
