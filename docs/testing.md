@@ -1,5 +1,8 @@
 # 6. Testing
 
+!!! info "Draft: not done yet"
+    The system is still being built. The automated tests run with each feature, but system testing and UAT have not started. The test results and the bugs list are still empty, and UAT is not signed off.
+
 ## 6.1 Test Strategy
 
 | Level | What is tested | Tool | By |
@@ -102,6 +105,17 @@ Manual test cases for system testing and UAT. The **Req.** column links each cas
 | ID | Req. | Test case | Expected result | Result |
 | --- | --- | --- | --- | --- |
 | TC-33 | NFR-08 | Use the dashboard on a phone-sized screen and in night theme | Every page is readable and usable | |
+
+### Notifications
+
+These cases can run once notifications are built.
+
+| ID | Req. | Test case | Expected result | Result |
+| --- | --- | --- | --- | --- |
+| TC-34 | FR-25 | A booker sends a booking for a shared room | The Pitika of the room's province gets an email or Telegram message that a booking is waiting | |
+| TC-35 | FR-25 | The Pitika approves one booking and rejects another with a reason | Each booker is told the result; the rejected booker also gets the reason | |
+| TC-36 | FR-25 | The IT Lead assigns IT Staff to a confirmed booking | Each assigned IT Staff member is told about the task | |
+| TC-37 | FR-25 | A user turns off email notifications, then a booking they sent is approved | No email is sent to that user | |
 
 ## 6.4 Bugs Found
 

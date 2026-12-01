@@ -46,8 +46,9 @@ The system is a web application on the internal network. The dashboard runs in t
 | Data | MySQL database | Users, rooms, bookings, food and IT |
 | Files | Folders on the server | Room photos (public); profile photos, signatures and booking files (private) |
 | Background | Expiry job | Every minute, rejects bookings still waiting when their first session starts |
+| Messages | Email server and a Telegram bot (not built yet) | Notifications when a booking needs someone or changes (FR-25) |
 
-The system sends no email or other notifications in this version. People see changes when they open a booking.
+Notifications by email and Telegram are part of Phase 1 but are not built yet. Until they are, people see changes when they open a booking.
 
 ## 3.3 Context Diagram and Flowcharts
 
@@ -84,7 +85,7 @@ The extra steps when a booking is for someone else's private room: after the Pit
     These diagrams show the full intended process. Version 1 of the system differs in a few points:
 
     - **Names:** "MRBS" is the earlier name of MRMS. "Pityka" is the Pitika, and "Business" is the staff member who books the room.
-    - **Notifications:** version 1 sends no notifications. The notification steps are planned for Phase 2 ([section 2.8](analysis.md#28-phase-1-and-phase-2-features)). Until then, people see each change when they open the booking.
+    - **Notifications:** the notification steps are part of Phase 1 (FR-25, [section 2.8](analysis.md#28-phase-1-and-phase-2-features)) but are not built yet. Until they are, people see each change when they open the booking.
     - **Food:** the Pitika's approval approves the booking and its food together; there is no separate catering step.
     - **Also in version 1:** the door pass, an owner booking their own private room with no review (route R3), cancelling, and the system rejecting bookings that were not decided in time. See [section 2.6](analysis.md#26-approval-routes) and [section 3.4](#34-booking-statuses).
 

@@ -52,6 +52,7 @@ Page: 10.1 Project Timeline
 ## C. Things to confirm with LY Rithy
 
 - [ ] **C1. Phase 1 / Phase 2 split** (section 2.8). Is the list correct?
+      Updated 30 Nov 2026: notifications by email or Telegram moved to Phase 1 (FR-25), although requirements v3 left them out (D-10); an attendance report was added to Phase 2. Confirm both, and say which events should send a notification.
       Answer:
 - [ ] **C2. Current process (As-Is)** (sections 1.1, 2.1, 2.2). Today staff book by phone, chat or a shared sheet. Is this true at NBC? Anything to add?
       Answer:

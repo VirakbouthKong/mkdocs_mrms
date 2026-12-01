@@ -42,6 +42,7 @@ Every module is in Phase 1. The API code is in `meeting_room_api/app`, and the d
 | IT support | IT services, IT tickets, assigning IT Staff, marking the room ready | `routers/it_services.py`, `it_tickets.py`, `it_staff.py` |
 | Request slip | The Khmer request slip (Word file) with the Khmer lunar date and the heads' signatures | `services/request_slip*.py`, `khmer_calendar.py` |
 | Public holidays | Holiday list; a warning when booking on a holiday | `routers/public_holidays.py` |
+| Notifications | Email and Telegram messages when a booking needs someone or changes (FR-25). **Not built yet.** Each user's email choice is already saved (`email_notifications`). | – |
 
 ## 5.3 Development Standards
 

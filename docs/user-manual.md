@@ -1,4 +1,4 @@
-# 7. User Manual
+# 7.1 User Manual
 
 MRMS has one manual for each role. Read the one for your role. If you have more than one role, read each of them. The menu on the left shows a page for each role you have.
 
@@ -13,7 +13,7 @@ MRMS has one manual for each role. Read the one for your role. If you have more 
 
 Click any screenshot in the manuals to see it full size.
 
-## 7.1 Sign In
+## 7.1.1 Sign In
 
 Every role signs in the same way.
 

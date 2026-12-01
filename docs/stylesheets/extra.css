@@ -120,11 +120,23 @@
     border: 1px solid var(--nav-card-line);
     border-radius: 12px;
     margin-top: 1.2rem;
-    padding: .5rem .4rem;
+    /* No top padding here: links would show through it above the pinned
+       title. The title carries that space instead. */
+    padding: 0 .4rem .5rem;
   }
+  /* The title stays pinned while the list scrolls, so it needs a solid
+     background or the links show through it. Card colour laid over the
+     page colour keeps it opaque in the night theme too. */
   .md-nav--primary > .md-nav__title {
-    box-shadow: none;
-    background: transparent;
+    padding: .8rem .6rem .6rem;
+    margin-bottom: .3rem;
+    line-height: 1.3;
+    white-space: normal;
+    box-shadow: 0 1px 0 var(--nav-card-line);
+    background:
+      linear-gradient(var(--nav-card-bg), var(--nav-card-bg)),
+      var(--md-default-bg-color);
+    z-index: 2;
   }
   /* Sub-pages are always open, so the arrow is not needed on a computer */
   .md-nav--primary .md-nav__container > label.md-nav__link {
@@ -184,4 +196,34 @@
 .md-nav--secondary .md-nav__link--active {
   color: var(--nav-accent);
   font-weight: 600;
+}
+
+/* ---------- Draft pages in the left sidebar ----------
+   Testing, Deployment, Maintenance and Timeline are not confirmed yet,
+   so their links are amber with a small "Draft" tag. The page that is
+   open keeps the normal solid red. */
+:root {
+  --nav-draft-fg: #b45309;
+  --nav-draft-bg: #fdf0dc;
+}
+[data-md-color-scheme="slate"] {
+  --nav-draft-fg: #f5a524;
+  --nav-draft-bg: rgba(245, 165, 36, .14);
+}
+.md-nav--primary .md-nav__link:is([href$="testing/"], [href$="deployment/"], [href$="maintenance/"], [href$="timeline/"]) {
+  color: var(--nav-draft-fg);
+  align-items: center;
+  gap: .4rem;
+}
+.md-nav--primary .md-nav__link:is([href$="testing/"], [href$="deployment/"], [href$="maintenance/"], [href$="timeline/"])::after {
+  content: "Draft";
+  flex-shrink: 0;
+  padding: .05rem .35rem;
+  border-radius: 999px;
+  background: var(--nav-draft-bg);
+  color: var(--nav-draft-fg);
+  font-size: .55rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }

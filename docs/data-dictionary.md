@@ -95,7 +95,7 @@ A person who can sign in. Every active user can book a room.
 | `phone` | VARCHAR(20) | Yes |  | Phone number, shown to reviewers |
 | `user_avatar` | VARCHAR(3000) | Yes |  | Where the profile photo file is stored; never sent by the API |
 | `user_signature` | VARCHAR(3000) | Yes |  | Where the signature image is stored, for the request slip; never sent by the API |
-| `email_notifications` | BOOLEAN | No |  | Whether the user wants emails (kept for later; no emails are sent in this version) |
+| `email_notifications` | BOOLEAN | No |  | Whether the user wants emails. Notifications (FR-25) are not built yet, so no emails are sent so far |
 | `last_login_at` | DATETIME | Yes |  | When the user last signed in (UTC) |
 | `password_hash` | VARCHAR(255) | No |  | The password, stored only as an Argon2id hash; never sent by the API |
 | `must_change_password` | BOOLEAN | No |  | The user must choose a new password at the next sign-in |

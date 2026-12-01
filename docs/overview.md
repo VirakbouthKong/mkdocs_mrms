@@ -12,17 +12,19 @@ Staff currently book meeting rooms informally, by phone, chat or a shared sheet.
 4. Let staff ask for food and IT support in the same booking.
 5. Give each confirmed booking a door pass and a Khmer request slip (ប័ណ្ណស្នើ).
 6. Keep a record of who booked, reviewed, rejected or cancelled each booking.
+7. Tell people by email or Telegram when a booking needs them or changes.
 
 ## 1.3 Scope
 
 | In scope (version 1) | Out of scope |
 | --- | --- |
 | Offices, buildings, floors and rooms; departments, divisions, users and roles | Booking vehicles, equipment or desks |
-| Find a room, and book it with clash checks | Notifications by email or Telegram (Phase 2) |
+| Find a room, and book it with clash checks | Attendance report: who attended each meeting (Phase 2) |
 | Review by the Pitika and the room owner; expiry of undecided bookings | Reports, charts and an audit log (Phase 2) |
-| Food and IT support requests; IT Staff assignment | Changing the room or time of a sent booking (Phase 2) |
-| Door pass, calendar file and request slip | Linking the door pass to a real door lock (Phase 2) |
-| Files on a booking; room availability page | Prices and billing; a mobile app (the web dashboard works on phones) |
+| Food and IT support requests; IT Staff assignment | A backup approver among room owners (Phase 2) |
+| Door pass, calendar file and request slip | Office closures and room repair dates (Phase 2) |
+| Files on a booking; room availability page | Linking the door pass to a real door lock (Phase 2) |
+| Notifications by email or Telegram | |
 
 The full split between Phase 1 and Phase 2 is in [section 2.8](analysis.md#28-phase-1-and-phase-2-features).
 

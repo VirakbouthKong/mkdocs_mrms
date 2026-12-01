@@ -1,5 +1,8 @@
 # 8. Deployment
 
+!!! info "Draft: not confirmed yet"
+    The system is still being built and has not been deployed. The server, the web server and the steps on this page are a plan and may change.
+
 ## 8.1 What Is Deployed
 
 | Part | What it is | Where it runs |

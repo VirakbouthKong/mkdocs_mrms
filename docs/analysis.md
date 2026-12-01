@@ -286,6 +286,12 @@ The rule IDs in the **Source** column point to the Room Booking API Requirements
 | FR-23 | The Admin sees every booking, cancels any open booking, and approves or rejects as a backup reviewer | 8.9 |
 | FR-24 | The Admin keeps the lists of public holidays, catering packages and IT services, and the request slip settings | 8.5, 8.8 |
 
+**Notifications**
+
+| ID | Requirement | Source |
+| --- | --- | --- |
+| FR-25 | The system tells people by email or Telegram when a booking needs them or changes: a reviewer when a booking waits for them; the booker when it is approved, rejected, cancelled or expires; IT Staff when they are assigned | Added to Phase 1 after v3 (v3 had no notifications, D-10) |
+
 ### Non-functional requirements
 
 | ID | Category | Requirement | Source |
@@ -316,10 +322,14 @@ The last review confirms the booking and creates the door pass. IT support then 
 
 ## 2.7 Use Case Diagram
 
-Every role can also do everything Staff can do, because every active user can book a room.
+Every role signs in (FR-01), and every role can also do everything Staff can do, because every active user can book a room. The Expiry job and the email and Telegram services are not people: they are parts of the system that act on their own. Dashed shapes are not built yet. Click the diagram to see it full size.
 
-!!! note "Use case diagram"
-    The use case diagram will be added here.
+<figure markdown="span">
+  ![Use case diagram](images/use-case-diagram.png)
+  <figcaption>Use case diagram</figcaption>
+</figure>
+
+The Pitika reviews bookings for rooms in their province, the room owner reviews bookings in their private rooms, and the Admin reviews only as a backup ([section 2.6](#26-approval-routes)).
 
 ## 2.8 Phase 1 and Phase 2 Features
 
@@ -327,22 +337,22 @@ Every role can also do everything Staff can do, because every active user can bo
 | --- | --- | --- |
 | Sign-in, roles and admin lists (rooms, users, organisation) | Phase 1 | FR-01, FR-22 |
 | Find a room and room schedules | Phase 1 | FR-02, FR-03 |
-| Send a booking with clash checks and approval routes | Phase 1 | FR-04 to FR-07 |
+| Send a booking with clash checks, approval routes, and holiday and seat warnings | Phase 1 | FR-04 to FR-07, FR-13 |
 | Food and IT requests | Phase 1 | FR-05, FR-17, FR-19 to FR-21 |
 | My bookings: edit, cancel, files | Phase 1 | FR-08 to FR-11 |
 | Pitika and room owner review, expiry | Phase 1 | FR-14 to FR-16 |
 | Door pass, calendar file and request slip | Phase 1 | FR-12 |
 | Room availability page | Phase 1 | FR-18 |
 | Admin backup review and cancel; holidays and catalogs | Phase 1 | FR-23, FR-24 |
-| Notifications by email or Telegram | Phase 2 | – |
+| Notifications by email or Telegram | Phase 1 | FR-25 |
+| Attendance report: who attended each meeting | Phase 2 | – |
 | Reports, charts and an audit log | Phase 2 | – |
-| Changing the room, date or time of a sent booking | Phase 2 | – |
 | A backup approver among room owners | Phase 2 | – |
 | Office closures and room repair dates | Phase 2 | – |
 | Door pass linked to a real door lock | Phase 2 | – |
 
 !!! note "Open question"
-    Phase 1 is what the current requirements include. Phase 2 lists what they leave out. Confirm this split with LY Rithy.
+    Phase 1 is what the current requirements (v3) include, plus notifications by email or Telegram (FR-25). v3 left notifications out (decision D-10); they were moved into Phase 1 later and are not built yet. Phase 2 lists what is still left out. Confirm this split with LY Rithy.
 
 ## 2.9 Feasibility
 

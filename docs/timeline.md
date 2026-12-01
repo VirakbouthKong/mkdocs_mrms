@@ -1,5 +1,8 @@
 # 10. Timeline, Risks and Approval
 
+!!! info "Draft: not confirmed yet"
+    The system is still being built. Dates after 26 November 2026, the risks and the approval are not confirmed yet, and nothing on this page has been signed off.
+
 ## 10.1 Project Timeline
 
 Dates up to 26 November 2026 come from the project's Git history and requirement files. Later dates are still to be agreed.
@@ -8,7 +11,7 @@ Dates up to 26 November 2026 come from the project's Git history and requirement
 | --- | --- | --- | --- |
 | System analysis | Room and user requirements; booking requirements, reviewed with LY Rithy on 2 Nov; requirements v3 | [to confirm] | 26 Nov 2026 |
 | System design | Room and user ERD; booking ERD; booking design; page designs and mock-ups | [to confirm] | 19 Nov 2026 |
-| Implementation (Phase 1) | Rooms and users API, admin dashboard, booking API, pages for every role | 22 Oct 2026 | [to confirm] |
+| Implementation (Phase 1) | Rooms and users API, admin dashboard, booking API, pages for every role; notifications by email and Telegram (not built yet) | 22 Oct 2026 | [to confirm] |
 | Testing | Automated tests written with each feature (from 22 Oct); system testing with the test cases in [section 6.3](testing.md#63-test-cases) | 22 Oct 2026 | [to confirm] |
 | UAT | UAT sign-off by LY Rithy | [to confirm] | [to confirm] |
 | Deployment | Live system and User Manual | [to confirm] | [to confirm] |

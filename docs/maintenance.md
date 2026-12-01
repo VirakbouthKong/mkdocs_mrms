@@ -1,5 +1,8 @@
 # 9. Maintenance and Support
 
+!!! info "Draft: not confirmed yet"
+    The system is still being built and is not live yet. The maintenance plan, the support contact and the Phase 2 roadmap are proposals, still to be confirmed with LY Rithy.
+
 | Area | Activity | Frequency |
 | --- | --- | --- |
 | Backup | Back up the database and the four file folders (room photos, profile photos, signatures, booking files); test a restore | Daily backup; monthly restore test |
@@ -16,9 +19,8 @@ Bookings and their files are kept; nothing is deleted automatically. Watch the d
 
 These features are not in version 1 ([section 2.8](analysis.md#28-phase-1-and-phase-2-features)). They can be added once Phase 1 is stable in production:
 
-- Notifications by email or Telegram
+- Attendance report: who attended each meeting
 - Reports, charts and an audit log
-- Changing the room, date or time of a sent booking
 - A backup approver among room owners
 - Office closures and room repair dates
 - A door pass linked to a real door lock
