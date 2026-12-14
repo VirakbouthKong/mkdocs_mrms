@@ -26,13 +26,15 @@ Dates up to 26 November 2026 come from the project's Git history and requirement
 | 2 Nov 2026 | Booking requirements reviewed with LY Rithy |
 | 3 Nov 2026 | Booking design (build specification) written |
 | 4 Nov 2026 | Booking API finished; Admin booking actions added |
-| 5–6 Nov 2026 | Pitika review pages; room owner and IT pages |
+| 5–6 Nov 2026 | Protocol review pages; room owner and IT pages |
 | 13 Nov 2026 | Khmer request slip (ប័ណ្ណស្នើ) |
 | 16 Nov 2026 | Staff booking pages; files on a booking |
 | 17 Nov 2026 | Room availability page |
 | 19 Nov 2026 | IT setup made an add-on to a confirmed booking |
 | 20 Nov 2026 | Screenshots of the built system taken |
 | 26 Nov 2026 | Requirements v3; updated staff pages |
+| 3 Dec 2026 | Pitika renamed Protocol and Office renamed Site; the Protocol's saved messages; IT Staff mark their setups ready |
+| 7 Dec 2026 | Rooms by province/city: users see and book only the rooms of their own province/city |
 
 ## 10.3 Risks
 
@@ -41,7 +43,8 @@ Dates up to 26 November 2026 come from the project's Git history and requirement
 | Requirements change during development | Delay and rework | Every decision is logged in the requirements (v3); new requests go to Phase 2 |
 | Internship ends before Phase 2 | Unfinished features | The code, requirements, tests and this documentation are handed over ([section 9.2](maintenance.md#92-handover)) |
 | Test or production server not ready | Delay in UAT or go-live | Request server access early ([section 8.2](deployment.md#82-server-details)) |
-| A province has no active Pitika | New bookings there are refused | Check every province has a Pitika before go-live ([section 8.5](deployment.md#85-go-live-checklist)) |
+| A province has no active Protocol | New bookings there are refused | Check every province has a Protocol before go-live ([section 8.5](deployment.md#85-go-live-checklist)) |
+| A Staff user has no division | They see no rooms and cannot book | Give every user a division; run `scripts/list_staff_without_office.py` before go-live |
 | Data loss | Bookings, signatures and files lost | Daily backups of the database and file folders, with a monthly restore test |
 | Low user adoption | Informal booking by phone and chat continues | Announce go-live, train each role, stop using the old shared sheet |
 

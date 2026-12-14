@@ -5,35 +5,35 @@ Every table and column in the MRMS database (MySQL 8, InnoDB, utf8mb4), written 
 - **Key:** PK = primary key, FK = foreign key (the table it points to), Unique = no two rows may have the same value.
 - **Null:** Yes = the column may be empty.
 - Times marked UTC are stored in UTC and shown in Phnom Penh time (UTC + 7).
-- Rows are turned off with `is_active`, not deleted, except room photos and booking files.
+- Rows are turned off with `is_active`, not deleted, except room photos, booking files and saved review messages.
 
 ## 4.1 People and Organisation
 
 ### locations
 
-An office of the bank, such as the Head Office or a branch. Its province decides which Pitika and IT Lead serve its rooms.
+A site of the bank: an office such as the Head Office or a branch. Its province/city decides which Protocol and IT Lead serve its rooms, and which users can see and book them.
 
 | Column | Type | Null | Key | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
 | `name_en` | VARCHAR(100) | No | Unique | Name in English |
 | `name_kh` | VARCHAR(100) | No |  | Name in Khmer |
-| `description` | VARCHAR(1000) | Yes |  | Short description of the office |
+| `description` | VARCHAR(1000) | Yes |  | Short description of the site |
 | `address` | VARCHAR(200) | Yes |  | Street address |
-| `province` | VARCHAR(30) | No |  | Province of the office |
-| `map_query` | VARCHAR(500) | Yes |  | Text used to show the office on a map |
+| `province` | VARCHAR(30) | No |  | Province/city of the site |
+| `map_query` | VARCHAR(500) | Yes |  | Text used to show the site on a map |
 | `is_active` | BOOLEAN | No |  | Off rows are kept but can no longer be picked; rows are turned off, not deleted |
 | `created_at` | DATETIME | No |  | When the row was created (UTC) |
 | `updated_at` | DATETIME | No |  | When the row last changed (UTC) |
 
 ### departments
 
-A department of an office.
+A department of a site.
 
 | Column | Type | Null | Key | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
-| `location_id` | INT UNSIGNED | No | FK → locations | The office the department belongs to |
+| `location_id` | INT UNSIGNED | No | FK → locations | The site the department belongs to |
 | `name_en` | VARCHAR(100) | No |  | Name in English |
 | `name_kh` | VARCHAR(100) | No |  | Name in Khmer |
 | `head_user_id` | INT UNSIGNED | Yes | FK → users | Head of the department, who signs the request slip |
@@ -88,7 +88,7 @@ A person who can sign in. Every active user can book a room.
 | `name_kh` | VARCHAR(100) | No |  | Name in Khmer |
 | `name_en` | VARCHAR(100) | No |  | Name in English |
 | `title` | VARCHAR(20) | Yes |  | Title, such as Mr., Ms. or Dr.; printed in Khmer on the request slip |
-| `division_id` | INT UNSIGNED | Yes | FK → divisions | The user's division, which gives their province; required for Pitika, IT Lead and IT Staff |
+| `division_id` | INT UNSIGNED | Yes | FK → divisions | The user's division, which gives their site and province/city, and so the rooms they can see and book; required for Staff, Protocol, IT Lead and IT Staff |
 | `position_id` | INT UNSIGNED | No | FK → positions | The user's job position |
 | `email` | VARCHAR(254) | No | Unique | Sign-in email, saved in lowercase |
 | `secondary_email` | VARCHAR(254) | Yes |  | A second email address |
@@ -105,12 +105,12 @@ A person who can sign in. Every active user can book a room.
 
 ### roles
 
-The six fixed roles.
+The six fixed roles. PROTOCOL was called PITIKA before 3 Dec 2026; migration `d8d03ca089fb` renamed it, and the PENDING_PITIKA status, in every table.
 
 | Column | Type | Null | Key | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
-| `code` | VARCHAR(50) | No | Unique | Code the system checks: ADMIN, ROOM_OWNER, STAFF, PITIKA, IT_LEAD or IT_STAFF |
+| `code` | VARCHAR(50) | No | Unique | Code the system checks: ADMIN, ROOM_OWNER, STAFF, PROTOCOL, IT_LEAD or IT_STAFF |
 | `name_en` | VARCHAR(100) | No |  | Name in English |
 | `name_kh` | VARCHAR(100) | No |  | Name in Khmer |
 | `is_active` | BOOLEAN | No |  | Off rows are kept but can no longer be picked; rows are turned off, not deleted |
@@ -130,12 +130,12 @@ Which users hold which roles. A user can hold several roles.
 
 ### buildings
 
-A building of an office.
+A building of a site.
 
 | Column | Type | Null | Key | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
-| `location_id` | INT UNSIGNED | No | FK → locations | The office the building belongs to |
+| `location_id` | INT UNSIGNED | No | FK → locations | The site the building belongs to |
 | `name_en` | VARCHAR(100) | No |  | Name in English |
 | `name_kh` | VARCHAR(100) | No |  | Name in Khmer |
 | `short_name` | VARCHAR(20) | Yes |  | Short name or abbreviation |
@@ -251,14 +251,14 @@ One request to use one room, with 1 to 20 sessions.
 | `reference_code` | VARCHAR(20) | No | Unique | Code to name the booking on the phone or on paper: NBC-YY-NNNNN |
 | `requester_id` | INT UNSIGNED | No | FK → users | The booker |
 | `room_id` | INT UNSIGNED | No | FK → rooms | The booked room |
-| `requester_info` | JSON | No |  | Copy of the booker's details at send time: names, staff ID, position, division, department, office, email and phone |
+| `requester_info` | JSON | No |  | Copy of the booker's details at send time: names, staff ID, position, division, department, site, email and phone |
 | `meeting_title` | VARCHAR(200) | No |  | Title of the meeting (3 to 200 letters) |
 | `meeting_type` | VARCHAR(30) | No |  | INTERNAL, EXTERNAL, INTERNAL_WITH_GOVERNOR or EXTERNAL_WITH_GOVERNOR |
 | `meeting_purpose` | VARCHAR(1000) | Yes |  | Agenda or notes |
 | `attendees` | INT UNSIGNED | No |  | Number of people attending (1 to 100) |
 | `private_justification` | VARCHAR(1000) | Yes |  | Why the booker needs someone else's private room (route R2 only) |
 | `route` | VARCHAR(2) | No |  | Approval route chosen by the system when the booking is sent: R1, R2, R3 or R4 |
-| `status` | VARCHAR(20) | No |  | PENDING_PITIKA, PENDING_OWNER, CONFIRMED, REJECTED or CANCELLED (SETUP_IN_PROGRESS for old rows only) |
+| `status` | VARCHAR(20) | No |  | PENDING_PROTOCOL, PENDING_OWNER, CONFIRMED, REJECTED or CANCELLED (SETUP_IN_PROGRESS for old rows only) |
 | `confirmed_at` | DATETIME | Yes |  | When the booking was confirmed (UTC); the request slip is signed with this date |
 | `cancelled_at` | DATETIME | Yes |  | When the booking was cancelled (UTC) |
 | `cancel_reason` | VARCHAR(500) | Yes |  | Reason for cancelling, if given |
@@ -301,7 +301,7 @@ One review step of a booking.
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
 | `booking_id` | INT UNSIGNED | No | FK → bookings | The booking |
-| `stage` | VARCHAR(10) | No |  | Review step: PITIKA or OWNER |
+| `stage` | VARCHAR(10) | No |  | Review step: PROTOCOL or OWNER |
 | `decision` | VARCHAR(15) | No |  | APPROVED, REJECTED or NOT_REQUIRED |
 | `reviewer_id` | INT UNSIGNED | Yes | FK → users | Who reviewed; empty when no review was needed |
 | `notes` | VARCHAR(1000) | Yes |  | Reviewer's notes, shown to the next step |
@@ -316,11 +316,25 @@ Why and by whom a booking was rejected. One per rejected booking.
 | --- | --- | --- | --- | --- |
 | `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
 | `booking_id` | INT UNSIGNED | No | FK → bookings, Unique | The rejected booking |
-| `rejected_by` | VARCHAR(10) | No |  | Who rejected: PITIKA, OWNER or SYSTEM (expired) |
+| `rejected_by` | VARCHAR(10) | No |  | Who rejected: PROTOCOL, OWNER or SYSTEM (expired) |
 | `actor_user_id` | INT UNSIGNED | Yes | FK → users | The user who rejected; empty when the system rejected it |
 | `reason` | VARCHAR(1000) | No |  | Reason for the rejection |
 | `by_admin` | BOOLEAN | No |  | The Admin rejected as a backup reviewer |
 | `decided_at` | DATETIME | No |  | When the booking was rejected (UTC) |
+
+### review_messages
+
+A message a Protocol saved, to put into an approve note or a reject reason with one click. The other Protocols of the same province/city can use it, but only the one who saved it can delete it. Each Protocol keeps at most 100. Messages are really deleted when removed.
+
+| Column | Type | Null | Key | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | INT UNSIGNED | No | PK | Unique number of the row, given by the database |
+| `user_id` | INT UNSIGNED | No | FK → users | The Protocol who saved it |
+| `kind` | VARCHAR(10) | No |  | APPROVE (an approve note) or REJECT (a reject reason) |
+| `label` | VARCHAR(60) | No |  | Short name shown in the list: the first line of the text |
+| `text` | VARCHAR(1000) | No |  | The text put into the note; a reject reason has at least 5 characters, and the same text is saved once per kind |
+| `created_at` | DATETIME | No |  | When the row was created (UTC) |
+| `updated_at` | DATETIME | No |  | When the row last changed (UTC) |
 
 ### booking_door_passes
 
@@ -395,8 +409,8 @@ The food asked for in one booking. Food is served at every session.
 | `booking_id` | INT UNSIGNED | No | FK → bookings, Unique | The booking |
 | `packages` | JSON | No |  | Copy of the chosen packages at send time, as a list of {id, name}; no quantities |
 | `remarks` | VARCHAR(1000) | Yes |  | Booker's notes, such as "no pork" |
-| `approver_notes` | VARCHAR(1000) | Yes |  | Pitika's notes, shown to the kitchen |
-| `decided_by` | INT UNSIGNED | Yes | FK → users | The Pitika who approved the booking and its food |
+| `approver_notes` | VARCHAR(1000) | Yes |  | Protocol's notes, shown to the kitchen |
+| `decided_by` | INT UNSIGNED | Yes | FK → users | The Protocol who approved the booking and its food |
 | `decided_at` | DATETIME | Yes |  | When the food was approved (UTC) |
 | `created_at` | DATETIME | No |  | When the row was created (UTC) |
 | `updated_at` | DATETIME | No |  | When the row last changed (UTC) |
@@ -432,7 +446,8 @@ The IT work for one booking. It runs beside a confirmed booking and never holds 
 | `technician_notes` | VARCHAR(1000) | Yes |  | IT Lead's notes for the assigned staff |
 | `forwarded_at` | DATETIME | Yes |  | When IT received the ticket: the moment the booking was confirmed (UTC) |
 | `assigned_at` | DATETIME | Yes |  | When IT Staff were assigned (UTC) |
-| `ready_at` | DATETIME | Yes |  | When the IT Lead marked the room ready (UTC) |
+| `ready_at` | DATETIME | Yes |  | When the room was marked ready (UTC) |
+| `ready_by` | INT UNSIGNED | Yes | FK → users | Who marked it ready: an assigned IT Staff member, or the IT Lead as a backup |
 | `created_at` | DATETIME | No |  | When the row was created (UTC) |
 | `updated_at` | DATETIME | No |  | When the row last changed (UTC) |
 

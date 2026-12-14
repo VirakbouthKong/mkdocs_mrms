@@ -221,7 +221,7 @@ A smaller meeting room with a TV screen on a stand and a whiteboard.
 
 ## 2.3 Proposed Solution (To-Be)
 
-A web dashboard where every staff member signs in, finds a free room and sends a booking. The system checks the room's opening hours and blocks any time clash. A **Pitika** reviews the booking, and for a private room the **room owner** reviews it too. When the last review approves it, the booking is confirmed and the booker gets a **door pass**. If the booker asked for IT support, the **IT Lead** assigns IT Staff to prepare the room. Food and IT are asked for in the same booking. The **Admin** manages rooms, users and lists, and can step in as a backup reviewer.
+A web dashboard where every staff member signs in, finds a free room and sends a booking. The system checks the room's opening hours and blocks any time clash. A **Protocol** reviews the booking, and for a private room the **room owner** reviews it too. When the last review approves it, the booking is confirmed and the booker gets a **door pass**. If the booker asked for IT support, the **IT Lead** assigns IT Staff, who prepare the room and mark it ready. Staff see and book only the rooms of their own province/city. Food and IT are asked for in the same booking. The **Admin** manages rooms, users and lists, and can step in as a backup reviewer.
 
 ## 2.4 Users and Roles
 
@@ -229,12 +229,12 @@ The system has six roles. One person can hold several roles, and every active us
 
 | Role | What they do |
 | --- | --- |
-| Staff | Find rooms, send bookings, and see, edit and cancel their own bookings |
-| Pitika | Review bookings for rooms in their province; see the day's food orders |
+| Staff | Find rooms in their own province/city, send bookings, and see, edit and cancel their own bookings |
+| Protocol | Review bookings for rooms in their province/city, with saved messages for notes and reasons; see the day's food orders |
 | Room owner | Review bookings in the private rooms they own |
-| IT Lead | Assign IT Staff to bookings that asked for IT, and mark the room ready |
-| IT Staff | See the IT tasks they are assigned to |
-| Admin | See every booking, cancel or review as a backup, and manage rooms, users and lists |
+| IT Lead | Assign IT Staff to bookings that asked for IT, and mark the room ready as a backup |
+| IT Staff | See the IT tasks they are assigned to, and mark the room ready |
+| Admin | See every room and every booking, cancel or review as a backup, and manage rooms, users and lists |
 
 ## 2.5 Requirements
 
@@ -249,6 +249,7 @@ The rule IDs in the **Source** column point to the Room Booking API Requirements
 | FR-01 | Users sign in with their email and password, and must choose a new password at first sign-in | DSH-A01 to A03 |
 | FR-02 | Users find a room, and can filter rooms by free time on chosen dates | 8.1, 8.10 |
 | FR-03 | Users see each room's schedule; another person's private booking shows only as "Reserved (Private Session)" | BR-PRV-01 |
+| FR-26 | Users see and book only the rooms of their own site's province/city; a room owner also sees their own rooms, and only the Admin sees every room. Every Staff user needs a division. | R21, R6 (owner, 7 Dec 2026) |
 | FR-04 | Users send a booking: room, 1 to 20 sessions, title, meeting type, purpose, attendees and participant emails | 7.3 |
 | FR-05 | Users can ask for food (catering packages) and IT services in the same booking | BR-FRM-08 |
 | FR-06 | The system checks every session: inside room hours, at least 15 minutes, not in the past, at most 90 days ahead, and no clash with another booking | 7.1 |
@@ -264,25 +265,26 @@ The rule IDs in the **Source** column point to the Room Booking API Requirements
 
 | ID | Requirement | Source |
 | --- | --- | --- |
-| FR-14 | A Pitika approves or rejects bookings for rooms in their province; a rejection always needs a reason | 7.4 |
-| FR-15 | A room owner approves or rejects bookings in their private rooms, after the Pitika | 7.5 |
+| FR-14 | A Protocol approves or rejects bookings for rooms in their province; a rejection always needs a reason | 7.4 |
+| FR-15 | A room owner approves or rejects bookings in their private rooms, after the Protocol | 7.5 |
 | FR-16 | The system rejects any booking still waiting when its first session starts | T15 |
-| FR-17 | A Pitika sees the day's food orders for their province | 8.2 |
-| FR-18 | A Pitika and the Admin see a room availability page: every room's day, hour by hour | 8.10 |
+| FR-17 | A Protocol sees the day's food orders for their province | 8.2 |
+| FR-18 | A Protocol and the Admin see a room availability page: every room's day, hour by hour | 8.10 |
+| FR-27 | A Protocol saves approve notes and reject reasons as messages, puts one into a note with one click, and sees the messages of the other Protocols of their province/city | Owner decision, 3 Dec 2026 |
 
 **IT support**
 
 | ID | Requirement | Source |
 | --- | --- | --- |
-| FR-19 | The IT Lead assigns IT Staff of their province to a confirmed booking that asked for IT, and marks the room ready | 7.6 |
-| FR-20 | IT Staff see the tasks they are assigned to | BR-IT-04 |
+| FR-19 | The IT Lead assigns IT Staff of their province to a confirmed booking that asked for IT, and can mark the room ready as a backup | 7.6; owner, 3 Dec 2026 |
+| FR-20 | IT Staff see the tasks they are assigned to, and mark them ready when the room is prepared; the system keeps who marked it ready | BR-IT-04; owner, 3 Dec 2026 |
 | FR-21 | A setup not marked ready before the first session is shown as missed; the booking stays confirmed | BR-IT-06 |
 
 **Administration**
 
 | ID | Requirement | Source |
 | --- | --- | --- |
-| FR-22 | The Admin manages offices, buildings, floors, rooms, departments, divisions, users and roles | Admin dashboard requirements |
+| FR-22 | The Admin manages sites, buildings, floors, rooms, departments, divisions, users and roles | Admin dashboard requirements |
 | FR-23 | The Admin sees every booking, cancels any open booking, and approves or rejects as a backup reviewer | 8.9 |
 | FR-24 | The Admin keeps the lists of public holidays, catering packages and IT services, and the request slip settings | 8.5, 8.8 |
 
@@ -313,10 +315,10 @@ The system picks the route when the booking is sent. The booker never chooses it
 
 | Route | Booking | Food or IT asked? | Reviews |
 | --- | --- | --- | --- |
-| R1 | Shared room | Any | Pitika |
-| R2 | Someone else's private room | Any | Pitika, then room owner |
+| R1 | Shared room | Any | Protocol |
+| R2 | Someone else's private room | Any | Protocol, then room owner |
 | R3 | Owner's own private room | No | None: confirmed at once |
-| R4 | Owner's own private room | Yes | Pitika checks the food and IT only |
+| R4 | Owner's own private room | Yes | Protocol checks the food and IT only |
 
 The last review confirms the booking and creates the door pass. IT support then works beside the confirmed booking and can never hold it back.
 
@@ -324,23 +326,26 @@ The last review confirms the booking and creates the door pass. IT support then 
 
 Every role signs in (FR-01), and every role can also do everything Staff can do, because every active user can book a room. The Expiry job and the email and Telegram services are not people: they are parts of the system that act on their own. Dashed shapes are not built yet. Click the diagram to see it full size.
 
+!!! note "Drawn before 3 December 2026"
+    The diagram still says **Pitika** for the Protocol. It does not yet show FR-26 (rooms by province/city) or FR-27 (saved messages), and it links marking the room ready only to the IT Lead: IT Staff now mark it ready too (FR-20).
+
 <figure markdown="span">
   ![Use case diagram](images/use-case-diagram.png)
   <figcaption>Use case diagram</figcaption>
 </figure>
 
-The Pitika reviews bookings for rooms in their province, the room owner reviews bookings in their private rooms, and the Admin reviews only as a backup ([section 2.6](#26-approval-routes)).
+The Protocol reviews bookings for rooms in their province, the room owner reviews bookings in their private rooms, and the Admin reviews only as a backup ([section 2.6](#26-approval-routes)).
 
 ## 2.8 Phase 1 and Phase 2 Features
 
 | Feature | Phase | Requirement |
 | --- | --- | --- |
 | Sign-in, roles and admin lists (rooms, users, organisation) | Phase 1 | FR-01, FR-22 |
-| Find a room and room schedules | Phase 1 | FR-02, FR-03 |
+| Find a room and room schedules, by province/city | Phase 1 | FR-02, FR-03, FR-26 |
 | Send a booking with clash checks, approval routes, and holiday and seat warnings | Phase 1 | FR-04 to FR-07, FR-13 |
 | Food and IT requests | Phase 1 | FR-05, FR-17, FR-19 to FR-21 |
 | My bookings: edit, cancel, files | Phase 1 | FR-08 to FR-11 |
-| Pitika and room owner review, expiry | Phase 1 | FR-14 to FR-16 |
+| Protocol and room owner review, saved messages, expiry | Phase 1 | FR-14 to FR-16, FR-27 |
 | Door pass, calendar file and request slip | Phase 1 | FR-12 |
 | Room availability page | Phase 1 | FR-18 |
 | Admin backup review and cancel; holidays and catalogs | Phase 1 | FR-23, FR-24 |
@@ -348,7 +353,7 @@ The Pitika reviews bookings for rooms in their province, the room owner reviews 
 | Attendance report: who attended each meeting | Phase 2 | – |
 | Reports, charts and an audit log | Phase 2 | – |
 | A backup approver among room owners | Phase 2 | – |
-| Office closures and room repair dates | Phase 2 | – |
+| Site closures and room repair dates | Phase 2 | – |
 | Door pass linked to a real door lock | Phase 2 | – |
 
 !!! note "Open question"

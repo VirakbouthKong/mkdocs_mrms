@@ -1,20 +1,20 @@
 # 7.4 Room Owner: Review Bookings of Your Rooms
 
-This manual is for room owners. A room owner is the person the Administrator set as the owner of a private room. When someone else books your room, the Pitika checks the booking first, then it comes to you. You decide whether they may use your room.
+This manual is for room owners. A room owner is the person the Administrator set as the owner of a private room. When someone else books your room, the Protocol checks the booking first, then it comes to you. You decide whether they may use your room.
 
 Your menu has these pages:
 
 | Page | What it is for |
 | --- | --- |
-| **To review** | Bookings of your rooms waiting for your decision. The red number is how many are waiting. If you are also a Pitika, this page is called **My rooms**. |
+| **To review** | Bookings of your rooms waiting for your decision. The red number is how many are waiting. If you are also a Protocol, this page is called **My rooms**. |
 | **Bookings** | Every booking of the private rooms you own |
 
 !!! note "Booking your own room"
-    When you book your own private room, no one needs to review it: it is confirmed at once. If you also ask for food or IT help, the Pitika checks the food and IT only. See [7.2 Staff](user-manual-staff.md) to book.
+    When you book your own private room, no one needs to review it: it is confirmed at once. If you also ask for food or IT help, the Protocol checks the food and IT only. See [7.2 Staff](user-manual-staff.md) to book.
 
 ## 7.4.1 The To Review Page
 
-The page works like the Pitika's page. A booking shows here only after the Pitika has approved it. Its status is **Waiting for room owner**.
+The page works like the Protocol's page. A booking shows here only after the Protocol has approved it. Its status is **Waiting for room owner**.
 
 - Use **Waiting**, **Approved** and **Rejected** at the top right to switch lists.
 - Use the search box to find a booking by title, reference or booker. Use **All rooms** to pick one of your rooms, and **From** and **To** to pick the dates.
@@ -22,7 +22,7 @@ The page works like the Pitika's page. A booking shows here only after the Pitik
 
 <figure markdown="span">
   ![Room owner To review](images/screenshots/21-owner-to-review.png){ loading=lazy }
-  <figcaption>To review: bookings of your rooms that the Pitika has approved</figcaption>
+  <figcaption>To review: bookings of your rooms that the Protocol has approved</figcaption>
 </figure>
 
 Each booking shows tags to help you decide:
@@ -33,25 +33,25 @@ Each booking shows tags to help you decide:
 | **Private · no reason** | The booker did not say why |
 | **With Governor** | The Governor attends the meeting |
 | **12 people · 10 seats** | More people are coming than the room has seats |
-| **Pitika notes** | The Pitika wrote a note when they approved. The open booking shows it at the top. |
+| **Protocol notes** | The Protocol wrote a note when they approved. The open booking shows it at the top. |
 
 !!! warning "Decide before the meeting starts"
     If a booking is still waiting when its first session starts, the system rejects it as expired.
 
 ## 7.4.2 Check a Booking
 
-Click a booking to open it on the right. The tabs are the same as for the Pitika:
+Click a booking to open it on the right. The tabs are the same as for the Protocol:
 
 - **Details**: the sessions, the room, the meeting, the booker's reason and who is invited.
 - **Food & IT**: the food and IT help asked for.
 - **Files**: the documents the booker added.
-- **History**: every step so far, including the Pitika's approval.
+- **History**: every step so far, including the Protocol's approval.
 
-If the Pitika wrote a note, it is shown at the top of the panel.
+If the Protocol wrote a note, it is shown at the top of the panel.
 
 <figure markdown="span">
   ![Booking detail for the room owner](images/screenshots/22-owner-booking-detail.png){ loading=lazy }
-  <figcaption>A booking opened on the right, with the Pitika's note and the booker's reason</figcaption>
+  <figcaption>A booking opened on the right, with the Protocol's note and the booker's reason</figcaption>
 </figure>
 
 ## 7.4.3 Approve a Booking

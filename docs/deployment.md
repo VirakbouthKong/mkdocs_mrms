@@ -37,12 +37,12 @@
     - `UPLOAD_DIR`, `SIGNATURE_DIR`, `AVATAR_DIR`, `ATTACHMENT_DIR`: the file folders. Only `UPLOAD_DIR` may be public.
     - `FIRST_ADMIN_EMAIL`, `FIRST_ADMIN_PASSWORD`, `FIRST_ADMIN_STAFF_ID`: the first Admin account.
     - Keep the default booking limits (15 minutes, 20 sessions, 90 days, 3 files of 10 MB) unless the owner decides otherwise.
-5. **Create the database.** Run `alembic upgrade head`, then `python -m scripts.seed` to add the six roles and the first Admin.
+5. **Create the database.** Run `alembic upgrade head`, then `python -m scripts.seed` to add the six roles and the first Admin. On a database made before 3 Dec 2026, `alembic upgrade head` also renames the Pitika role and its values to Protocol.
 6. **Start the API** as a service with `uvicorn app.main:app` (without `--reload`). The expiry job starts with it; a MySQL lock makes sure only one copy runs.
 7. **Build the dashboard.** Set `VITE_API_URL` to the production API address, run `npm ci` and `npm run build`, and let the web server serve the `dist` folder.
 8. **Turn on HTTPS** for the dashboard and the API.
-9. **Load the real data** through the dashboard: offices, buildings, floors, rooms (photos, opening hours, owners of private rooms), departments and divisions with their heads, positions, users and roles, catering packages, IT services, public holidays and the request slip settings.
-10. **Run a smoke test:** sign in, book a room, approve it as the Pitika, check the door pass and the request slip, then cancel it.
+9. **Load the real data** through the dashboard: sites, buildings, floors, rooms (photos, opening hours, owners of private rooms), departments and divisions with their heads, positions, users (each with a division) and roles, catering packages, IT services, public holidays and the request slip settings.
+10. **Run a smoke test:** sign in, book a room, approve it as the Protocol, check the door pass and the request slip, then cancel it.
 11. **Announce go-live** and share the [User Manual](user-manual.md).
 
 !!! warning "Not for production"
@@ -54,7 +54,7 @@
 | Who | Training |
 | --- | --- |
 | Staff (bookers) | [7.2 Staff](user-manual-staff.md): find a room, book, follow and cancel |
-| Pitika | [7.3 Pitika](user-manual-pitika.md) and a short demo: To review, approve and reject, Food list, Room availability |
+| Protocol | [7.3 Protocol](user-manual-protocol.md) and a short demo: To review, approve and reject, Food list, Room availability |
 | Room owners | [7.4 Room Owner](user-manual-room-owner.md) and a short demo: reviewing bookings for their private rooms |
 | IT Lead and IT Staff | [7.5 IT Lead](user-manual-it-lead.md), [7.6 IT Staff](user-manual-it-staff.md) and a short demo: IT setup, assigning staff, marking a room ready, My tasks |
 | Admin | [7.7 Administrator](user-manual-admin.md) and a session on rooms, users, roles, lists, request slip settings and backup review |
@@ -65,7 +65,8 @@
 - [ ] Production server ready, secured and on HTTPS
 - [ ] `JWT_SECRET` changed from the development value
 - [ ] Database and file folders backed up before go-live
-- [ ] Every office's province has an active Pitika (otherwise new bookings there are refused)
+- [ ] Every site's province/city has an active Protocol (otherwise new bookings there are refused)
+- [ ] Every Staff user has a division, so they can see rooms (`python -m scripts.list_staff_without_office` lists those who have none)
 - [ ] Every private room has an owner
 - [ ] Department and division heads and the Director of Cabinet set for the request slip
 - [ ] No demo data in the production database

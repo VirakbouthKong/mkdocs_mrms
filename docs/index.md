@@ -16,6 +16,7 @@ This site covers the Meeting Room Management System (MRMS) from System Analysis 
 | --- | --- | --- | --- |
 | 0.1 | 26 Nov 2026 | Kong Virakbouth | First draft, all sections |
 | 0.2 | 27 Nov 2026 | Kong Virakbouth | All sections updated from the built system; ready for review |
+| 0.3 | 14 Dec 2026 | Kong Virakbouth | Updated for the system changes of 1 to 7 Dec 2026: Pitika renamed Protocol, Office renamed Site, rooms by province/city, the Protocol's saved messages, IT Staff mark their setups ready |
 
 ## Contents
 

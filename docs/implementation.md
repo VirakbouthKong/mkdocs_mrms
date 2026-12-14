@@ -111,16 +111,16 @@ Every module is in Phase 1. The API code is in `meeting_room_api/app`, and the d
 | Module | What it does | Main API code |
 | --- | --- | --- |
 | Sign-in and profile | Sign in, sign out, change password, profile photo and signature; blocks repeated wrong passwords | `routers/auth.py`, `routers/me.py` |
-| Places | Offices, buildings and floors | `routers/locations.py`, `buildings.py`, `floors.py` |
+| Places | Sites, buildings and floors | `routers/locations.py`, `buildings.py`, `floors.py` |
 | Organisation and users | Departments, divisions, positions, roles and users | `routers/departments.py`, `divisions.py`, `users.py` |
-| Rooms | Rooms, room types, photos, equipment and opening hours | `routers/rooms.py`, `room_photos.py`, `equipment.py` |
+| Rooms | Rooms, room types, photos, equipment and opening hours; each user sees only the rooms of their province/city (R21) | `routers/rooms.py`, `room_photos.py`, `equipment.py` |
 | Find a room and schedules | Free-time search; each room's busy times; room availability page | `routers/room_schedule.py`, `room_day_schedule.py` |
 | Booking | Send a booking with 1 to 20 sessions; clash check; approval route; small edits; cancel; calendar file | `routers/bookings.py`, `services/booking*.py` |
 | Files on a booking | Add, list, download and remove PDF, Word and Excel files | `routers/booking_attachments.py` |
-| Review | Pitika and room owner review; Admin backup review and cancel | `routers/pitika_bookings.py`, `owner_bookings.py`, `admin_bookings.py` |
+| Review | Protocol and room owner review; the Protocol's saved messages; Admin backup review and cancel | `routers/protocol_bookings.py`, `protocol_messages.py`, `owner_bookings.py`, `admin_bookings.py` |
 | Expiry job | Every minute, rejects bookings still waiting when their first session starts | `expiry_runner.py`, `services/booking_expiry.py` |
-| Food | Catering packages and the Pitika's daily food list | `routers/catering_packages.py`, `catering_orders.py` |
-| IT support | IT services, IT tickets, assigning IT Staff, marking the room ready | `routers/it_services.py`, `it_tickets.py`, `it_staff.py` |
+| Food | Catering packages and the Protocol's daily food list | `routers/catering_packages.py`, `catering_orders.py` |
+| IT support | IT services, IT tickets, assigning IT Staff, marking the room ready (by the IT Staff, or the IT Lead as a backup) | `routers/it_services.py`, `it_tickets.py`, `it_staff.py` |
 | Request slip | The Khmer request slip (Word file) with the Khmer lunar date and the heads' signatures | `services/request_slip*.py`, `khmer_calendar.py` |
 | Public holidays | Holiday list; a warning when booking on a holiday | `routers/public_holidays.py` |
 | Notifications | Email and Telegram messages when a booking needs someone or changes (FR-25). **Not built yet.** Each user's email choice is already saved (`email_notifications`). | – |
@@ -150,7 +150,7 @@ These are the standards the code follows.
 
 ## 5.6 Screens of the Built System
 
-Screenshots of the real system as built on 20 November 2026, using demo data. Click any screenshot to see it full size. The earlier UI mock-ups are in [section 3.6](design.md#36-main-screens).
+Screenshots of the real system as built on 20 November 2026, using demo data. They were taken before the changes of 3 December 2026, so they show the old words Pitika and Office. Click any screenshot to see it full size. The earlier UI mock-ups are in [section 3.6](design.md#36-main-screens).
 
 ### Sign in
 
@@ -196,37 +196,37 @@ Any staff member can book a room. Booking takes 4 steps: Schedule, Meeting detai
 
 <figure markdown="span">
   ![My bookings](images/screenshots/06-booker-my-bookings.png){ loading=lazy }
-  <figcaption>My bookings: each booking with its status, here waiting for the Pitika</figcaption>
+  <figcaption>My bookings: each booking with its status, here waiting for the Protocol</figcaption>
 </figure>
 
 </div>
 
-### Pitika
+### Protocol
 
 <div class="room-gallery screens" markdown>
 
 <figure markdown="span">
-  ![To review](images/screenshots/08-pitika-to-review.png){ loading=lazy }
+  ![To review](images/screenshots/08-protocol-to-review.png){ loading=lazy }
   <figcaption>To review: bookings waiting for a decision, with Approve and Reject</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Booking detail](images/screenshots/09-pitika-booking-detail.png){ loading=lazy }
+  ![Booking detail](images/screenshots/09-protocol-booking-detail.png){ loading=lazy }
   <figcaption>Booking detail: room, meeting, food, IT, files and history</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Bookings](images/screenshots/10-pitika-bookings.png){ loading=lazy }
+  ![Bookings](images/screenshots/10-protocol-bookings.png){ loading=lazy }
   <figcaption>Bookings: every booking in the province, with search and filters</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Food list](images/screenshots/11-pitika-food-list.png){ loading=lazy }
+  ![Food list](images/screenshots/11-protocol-food-list.png){ loading=lazy }
   <figcaption>Food list: what to deliver, where and when, day by day</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Room availability](images/screenshots/12-pitika-room-availability.png){ loading=lazy }
+  ![Room availability](images/screenshots/12-protocol-room-availability.png){ loading=lazy }
   <figcaption>Room availability: every room's day, hour by hour</figcaption>
 </figure>
 

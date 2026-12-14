@@ -2,11 +2,14 @@
 
 ## 3.1 Entity Relationship Diagram (ERD)
 
-The database has 29 tables, shown in two diagrams. Click a diagram to see it full size. Every column is described in [section 4, Data Dictionary](data-dictionary.md).
+The database has 30 tables, shown in two diagrams. Click a diagram to see it full size. Every column is described in [section 4, Data Dictionary](data-dictionary.md).
+
+!!! note "Drawn before 3 December 2026"
+    The diagrams do not show the `review_messages` table (the Protocol's saved messages) or the `it_tickets.ready_by` column (who marked IT ready) yet, and may still use the old word Pitika. The [Data Dictionary](data-dictionary.md) is up to date.
 
 ### Rooms, users and organisation
 
-Offices, buildings, floors and rooms; users, their roles, positions, departments and divisions; and the request slip settings.
+Sites, buildings, floors and rooms; users, their roles, positions, departments and divisions; and the request slip settings.
 
 <figure markdown="span">
   ![ERD: rooms, users and organisation](images/erd/User_Room_Final.drawio.png)
@@ -41,7 +44,7 @@ The system is a web application on the internal network. The dashboard runs in t
 
 | Layer | Component | Role |
 | --- | --- | --- |
-| Presentation | Admin dashboard (Vue 3) in the browser | Pages for Staff, Pitika, room owner, IT and Admin |
+| Presentation | Admin dashboard (Vue 3) in the browser | Pages for Staff, Protocol, room owner, IT and Admin |
 | Application | API server (Python, FastAPI) | Sign-in, permissions, clash checks, approval routes, door pass, request slip |
 | Data | MySQL database | Users, rooms, bookings, food and IT |
 | Files | Folders on the server | Room photos (public); profile photos, signatures and booking files (private) |
@@ -65,7 +68,7 @@ The system and the people and services it exchanges information with.
 
 ### Booking flowchart
 
-From viewing a room and sending a request, through the Pitika's review, to food and IT setup and the final notice to the booker.
+From viewing a room and sending a request, through the Protocol's review, to food and IT setup and the final notice to the booker.
 
 <figure markdown="span">
   ![Booking flowchart](images/flowcharts/2.MRBS_Flowchart.png)
@@ -74,7 +77,7 @@ From viewing a room and sending a request, through the Pitika's review, to food 
 
 ### Private room flow
 
-The extra steps when a booking is for someone else's private room: after the Pitika approves, the room owner decides.
+The extra steps when a booking is for someone else's private room: after the Protocol approves, the room owner decides.
 
 <figure markdown="span">
   ![Private room flow](images/flowcharts/3.MRBS_Optional_For_Private.png)
@@ -84,41 +87,43 @@ The extra steps when a booking is for someone else's private room: after the Pit
 !!! note "Reading these diagrams"
     These diagrams show the full intended process. Version 1 of the system differs in a few points:
 
-    - **Names:** "MRBS" is the earlier name of MRMS. "Pityka" is the Pitika, and "Business" is the staff member who books the room.
+    - **Names:** "MRBS" is the earlier name of MRMS. "Pityka" is the Protocol (called Pitika before 3 Dec 2026), and "Business" is the staff member who books the room.
     - **Notifications:** the notification steps are part of Phase 1 (FR-25, [section 2.8](analysis.md#28-phase-1-and-phase-2-features)) but are not built yet. Until they are, people see each change when they open the booking.
-    - **Food:** the Pitika's approval approves the booking and its food together; there is no separate catering step.
+    - **Food:** the Protocol's approval approves the booking and its food together; there is no separate catering step.
     - **Also in version 1:** the door pass, an owner booking their own private room with no review (route R3), cancelling, and the system rejecting bookings that were not decided in time. See [section 2.6](analysis.md#26-approval-routes) and [section 3.4](#34-booking-statuses).
 
 ## 3.4 Booking Statuses
 
 | Status | Shown as | Holds its time? | Final? |
 | --- | --- | --- | --- |
-| PENDING_PITIKA | Waiting for Pitika | Yes | No |
+| PENDING_PROTOCOL | Waiting for Protocol | Yes | No |
 | PENDING_OWNER | Waiting for the room owner | Yes | No |
 | CONFIRMED | Confirmed | Yes | No |
 | COMPLETED | Completed (worked out when read, never saved) | – | Yes |
 | REJECTED | Rejected | No | Yes |
 | CANCELLED | Cancelled | No | Yes |
 
-Only the booker or the Admin can cancel. A Pitika or room owner who does not want a booking rejects it instead. `SETUP_IN_PROGRESS` still exists for old bookings only; nothing new enters it.
+Only the booker or the Admin can cancel. A Protocol or room owner who does not want a booking rejects it instead. `SETUP_IN_PROGRESS` still exists for old bookings only; nothing new enters it.
 
 ## 3.5 Roles and Permissions
 
-Every check runs on the server. A user who may not see a booking gets "not found".
+Every check runs on the server. A user who may not see a booking or a room gets "not found". "Their province" means the province/city of the user's own site, which comes from their division (rule R21).
 
-| Action | Staff | Room owner | Pitika | IT Lead | IT Staff | Admin |
+| Action | Staff | Room owner | Protocol | IT Lead | IT Staff | Admin |
 | --- | --- | --- | --- | --- | --- | --- |
-| See rooms and their schedule | Yes | Yes | Yes | Yes | Yes | Yes |
+| See and book rooms, and see their schedule | Their province | Their province, and own rooms | Their province | Their province | Their province | All |
 | Send a booking; see, edit and cancel own bookings | Yes | Yes | Yes | Yes | Yes | Yes |
 | See any booking's details | – | Own rooms | Their province | Bookings with IT, their province | Assigned tickets | All |
 | Approve or reject step 1 | – | – | Their province | – | – | Backup |
 | Approve or reject step 2 | – | Own private rooms | – | – | – | Backup |
 | Cancel a booking that is not final | Own | – | – | – | – | Any |
-| Assign IT Staff, mark ready | – | – | – | Their province | – | – |
+| Assign IT Staff | – | – | – | Their province | – | – |
+| Mark a setup ready | – | – | – | Their province (backup) | Assigned setups | – |
 | See the door pass | Own, when confirmed | Own rooms | Their province | – | – | All |
 | Download the request slip | Own, when confirmed | – | Their province | – | – | All |
 | Add or remove files | Own booking, until confirmed | – | – | – | – | – |
 | See food orders | – | – | Their province | – | – | All |
+| Save and delete review messages | – | – | Own; uses their province's | – | – | – |
 | Manage rooms, users, holidays, food and IT lists | – | – | – | – | – | Yes |
 
 ## 3.6 Main Screens
@@ -126,11 +131,11 @@ Every check runs on the server. A user who may not see a booking gets "not found
 | Role | Home page | Pages |
 | --- | --- | --- |
 | Staff | Find a room | Find a room, Room details, Book a room (4 steps: Schedule, Meeting details, Food & IT, Review), My bookings |
-| Pitika | To review | To review (Waiting, Approved, Rejected), Bookings, Food list, Room availability |
+| Protocol | To review | To review (Waiting, Approved, Rejected; saved messages when deciding), Bookings, Food list, Room availability |
 | Room owner | To review | To review, Bookings |
 | IT Lead | IT setup | IT setup (To assign, In progress, Ready) |
-| IT Staff | My tasks | My tasks (read only) |
-| Admin | Rooms | Rooms, Offices, Buildings, Floors, Room types, Equipment; Departments, Divisions, Positions, Users, Roles; Public holidays, Catering packages, IT services, Request slip; Bookings, Food list, Room availability |
+| IT Staff | My tasks | My tasks (To do, Done), with Mark ready |
+| Admin | Rooms | Rooms, Sites, Buildings, Floors, Room types, Equipment; Departments, Divisions, Positions, Users, Roles; Public holidays, Catering packages, IT services, Request slip; Bookings, Food list, Room availability |
 
 Every user also has **My profile**, for their password, profile photo and signature. A user with several roles sees the pages of all of them.
 
@@ -139,7 +144,7 @@ Every user also has **My profile**, for their password, profile photo and signat
 The Figma mock-ups designed before the build. Click a mock-up to see it full size.
 
 !!! note "Mock-ups and the real system"
-    The mock-ups show the planned design. The real system looks different and follows the final requirements; for example, a private-room booking is reviewed by the Pitika first and then the room owner. Screenshots of the real system are in [section 5.6](implementation.md#56-screens-of-the-built-system).
+    The mock-ups show the planned design. The real system looks different and follows the final requirements; for example, a private-room booking is reviewed by the Protocol first and then the room owner. Screenshots of the real system are in [section 5.6](implementation.md#56-screens-of-the-built-system).
 
 #### Booker: shared rooms
 
@@ -208,7 +213,7 @@ The Figma mock-ups designed before the build. Click a mock-up to see it full siz
 
 </div>
 
-#### Pitika
+#### Protocol
 
 <div class="room-gallery screens" markdown>
 
@@ -289,3 +294,5 @@ The full list is in the Room Booking API Requirements (v3). These are the rules 
 | BR-DP-02 | The door pass is made when the booking is confirmed and ends with the last session |
 | BR-EDT-03 | The room, sessions, food and IT cannot be changed after sending; cancel and book again |
 | BR-IT-06 | If IT is not ready when the first session starts, the setup is missed; the booking stays confirmed |
+| R6 | Every user with the Staff, Protocol, IT Lead or IT Staff role needs a division |
+| R21 | Only the Admin sees every room. Everyone else sees and books only the rooms of their own site's province/city; a room owner also sees their own rooms. Bookings made before stay with their booker. |

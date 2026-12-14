@@ -9,7 +9,7 @@
 | Monitoring | Check the API health page (`/api/v1/health`), disk space for the file folders, and the error logs. The log shows a line from the expiry job every minute. | Weekly |
 | Security | Apply operating system, Python, MySQL and web server security updates | Monthly, or when released |
 | Updates | Update the Python and dashboard packages; run all automated tests before releasing | Every 3 months |
-| Master data | Add the next year's public holidays; keep rooms, owners, heads, Pitika and IT Staff up to date when people move | Yearly for holidays; when staff change |
+| Master data | Add the next year's public holidays; keep rooms, owners, heads, Protocol and IT Staff up to date when people move, and give every new user a division | Yearly for holidays; when staff change |
 | Issue handling | Users report bugs to BSG; each is logged, given a priority and fixed | As reported |
 | Change requests | New features are reviewed and approved by LY Rithy before work starts | As requested |
 
@@ -22,7 +22,7 @@ These features are not in version 1 ([section 2.8](analysis.md#28-phase-1-and-ph
 - Attendance report: who attended each meeting
 - Reports, charts and an audit log
 - A backup approver among room owners
-- Office closures and room repair dates
+- Site closures and room repair dates
 - A door pass linked to a real door lock
 
 ## 9.2 Handover

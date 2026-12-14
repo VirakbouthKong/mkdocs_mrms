@@ -1,6 +1,6 @@
 # 7.6 IT Staff: Your Setups
 
-This manual is for IT Staff. The IT Lead gives you setups: rooms to prepare with IT help, such as a projector or microphones, before a meeting. You see them in **My tasks**.
+This manual is for IT Staff. The IT Lead gives you setups: rooms to prepare with IT help, such as a projector or microphones, before a meeting. You see them in **My tasks**, and you mark each one ready when the room is prepared.
 
 ## 7.6.1 My Tasks
 
@@ -18,11 +18,20 @@ Setups are grouped by day. Each one shows:
 - **IT Support** with everyone assigned to it, so you know who you work with,
 - who booked it, with their phone number.
 
+Use the tabs at the top right to switch lists:
+
+| Tab | What it lists |
+| --- | --- |
+| **To do** | Your setups that are not ready yet |
+| **Done** | Your setups that were marked ready, and missed ones, newest first. Each shows **Ready · 15:21 · by you**, or the name of who marked it ready. |
+
+Use **Search title or reference**, **From** and **To** to find a setup.
+
 ## 7.6.2 See What to Set Up
 
 Click a setup to open it on the right. The **Food & IT** tab shows:
 
-- where to set up: the room, floor, building and office,
+- where to set up: the room, floor, building and site,
 - each item of IT help to prepare,
 - the **Booker's note**, the IT Staff assigned, and the IT Lead's note for you (**IT note**).
 
@@ -36,12 +45,13 @@ The **Details**, **Files** and **History** tabs show the rest of the booking. Ca
 ## 7.6.3 When the Room Is Ready
 
 1. Prepare the room before the meeting starts.
-2. Tell the IT Lead that the room is ready.
+2. Click **Mark ready** on the setup, or at the bottom of the open panel.
+3. Check the meeting, reference and time in the box **Mark this setup ready?**, then click **Mark ready**.
 
-The IT Lead marks the setup ready, and it leaves your **My tasks**. You cannot mark it ready yourself.
+The setup moves to **Done**, and the booking's **History** shows that you made IT ready. Any IT Staff on the setup can mark it ready, and the IT Lead can also do it as a backup. If the meeting starts before anyone marks it ready, the setup is missed and can no longer be marked ready.
 
 !!! note "Bookings with more than one session"
-    Some meetings have more than one session, for example one each day. Each session shows as its own row. Prepare the room again for each session.
+    Some meetings have more than one session, for example one each day. Each session shows as its own row. Prepare the room again for each session. You mark the setup ready once, on the first session.
 
 !!! tip "A setup is missing or wrong"
     If a setup you were told about is not in **My tasks**, or the details are wrong, ask the IT Lead. Only the IT Lead can change who is assigned.

@@ -1,13 +1,13 @@
 # 7.7 Administrator: Manage the System
 
-This manual is for the Administrator. You keep the rooms, users and lists that everyone else uses. You also see every booking in every province, and you can cancel a booking or decide it when the Pitika or room owner cannot.
+This manual is for the Administrator. You keep the rooms, users and lists that everyone else uses. You are the only user who sees every room and every booking in every province/city. You can cancel a booking, or decide it when the Protocol or room owner cannot.
 
 Your menu has a **Daily** group and four groups that fold open:
 
 | Group | Pages |
 | --- | --- |
 | **Daily** | **Bookings**, **Food list**, **Room availability**, **Rooms** |
-| **Places** | **Offices**, **Buildings**, **Floors** |
+| **Places** | **Sites**, **Buildings**, **Floors** |
 | **Catalog** | **Room types**, **Equipment**, **Catering packages**, **IT services**, **Public holidays** |
 | **Organisation** | **Departments**, **Divisions**, **Positions**, **Request slip** |
 | **People** | **Users**, **Roles** |
@@ -25,7 +25,7 @@ Every list page works the same way:
 
 Set the system up in this order, because each list uses the one before it:
 
-1. **Places:** Offices, then Buildings, then Floors.
+1. **Places:** Sites, then Buildings, then Floors.
 2. **Catalog:** Room types and Equipment, then **Rooms**.
 3. **Organisation:** Departments, then Divisions, then Positions.
 4. **People:** Users, and their roles.
@@ -45,11 +45,11 @@ The room form has these parts:
 | Part | What to fill in |
 | --- | --- |
 | **Names** | The **Khmer name** and **English name** |
-| **Place** | The **Office**, **Building** and **Floor** |
+| **Place** | The **Site**, **Building** and **Floor** |
 | **Room** | The **Room type**, **Seats** and **Size** |
 | Opening hours | **Opening** and **Closing**. Bookings must be inside these hours. |
 | **Access** | The **Door code** |
-| **Private** | Turn on for a private room, then pick its **Owner**. The owner approves its bookings after the Pitika. A private room needs an owner. |
+| **Private** | Turn on for a private room, then pick its **Owner**. The owner approves its bookings after the Protocol. A private room needs an owner. |
 | **About** | A **Short description** and a **Description** |
 
 
@@ -74,8 +74,8 @@ To stop a room being booked, for example during repairs, turn off the **Active**
 
 | Page | What it holds |
 | --- | --- |
-| **Offices** | Each NBC office, with its **Province**, **Address** and **Map text** (what to search on a map). The province decides which Pitika reviews the office's rooms. |
-| **Buildings** | The buildings of each office |
+| **Sites** | Each NBC site (an office, such as the Head Office or a branch), with its **Province/City**, **Address** and **Map text** (what to search on a map). The province/city decides which Protocol reviews the site's rooms, and which staff can see and book them. |
+| **Buildings** | The buildings of each site |
 | **Floors** | The floors of each building |
 
 ## 7.7.4 Catalog
@@ -89,21 +89,21 @@ To stop a room being booked, for example during repairs, turn off the **Active**
 | **Public holidays** | The holidays of each year, with their **Date**, **Khmer name** and **English name** |
 
 - Changing or turning off a catering package or IT service does not change bookings already sent.
-- A booking on a public holiday is still allowed. The booker and the Pitika see a warning.
+- A booking on a public holiday is still allowed. The booker and the Protocol see a warning.
 - **Order** on a form sets where the item shows in lists.
 
 ## 7.7.5 Organisation
 
 | Page | What it holds |
 | --- | --- |
-| **Departments** | Each department, its **Office** and its **Head** |
+| **Departments** | Each department, its **Site** and its **Head** |
 | **Divisions** | Each division, its **Department** and its **Head** |
 | **Positions** | The job titles users can have |
 | **Request slip** | The settings for the Word request slip (ប័ណ្ណស្នើ) |
 
-A user's province comes from their division: division → department → office → province. If you move a division to another department, or a department to another office, its users' province changes with it. This decides which bookings a Pitika, IT Lead or IT Staff sees.
+A user's province/city comes from their division: division → department → site → province/city. If you move a division to another department, or a department to another site, its users' province/city changes with it. This decides which rooms a user can see and book, and which bookings a Protocol, IT Lead or IT Staff sees. In the **Departments** list, the departments of a site that is turned off come last.
 
-On **Request slip**, choose the **Director of Cabinet**, who signs the director's box, and set the **Address line** printed at the foot of every slip (check the phone numbers). Each department and office signs with its own **Head**: click **Departments** or **Offices** under **Heads** to set them.
+On **Request slip**, choose the **Director of Cabinet**, who signs the director's box, and set the **Address line** printed at the foot of every slip (check the phone numbers). Each department and division signs with its own **Head**: click **Departments** or **Divisions** under **Heads** to set them.
 
 <figure markdown="span">
   ![Request slip settings](images/screenshots/36-admin-request-slip.png){ loading=lazy }
@@ -120,7 +120,7 @@ On **Request slip**, choose the **Director of Cabinet**, who signs the director'
 </figure>
 
 1. Open **Users** and click **New user**.
-2. Fill in the name in Khmer and English, the **Staff ID**, **Email**, **Phone**, **Division** and **Position**.
+2. Fill in the name in Khmer and English, the **Staff ID**, **Email**, **Phone**, **Division** and **Position**. Every user who books needs a **Division**: it decides which rooms they see.
 3. Copy the **Temporary password** at the bottom of the form and give it to the user. They must choose their own password the first time they sign in.
 4. Click **Create user**. The user is created with no roles yet, and their **Roles** tab opens.
 5. Tick their roles and click **Save roles**.
@@ -132,10 +132,10 @@ On **Request slip**, choose the **Director of Cabinet**, who signs the director'
 
 | Role | Gives them |
 | --- | --- |
-| Staff | **Find a room** and **My bookings**, to book rooms |
-| Pitika | **To review**, **Bookings**, **Food list** and **Room availability** for their province. Needs a division. |
+| Staff | **Find a room** and **My bookings**, to book the rooms of their province/city. Needs a division. |
+| Protocol | **To review**, **Bookings**, **Food list** and **Room availability** for their province/city. Needs a division. |
 | Room owner | **To review** and **Bookings** for the private rooms they own |
-| IT Lead | **IT setup** for their province. Needs a division. |
+| IT Lead | **IT setup** for their province/city. Needs a division. |
 | IT Staff | **My tasks**. Needs a division. |
 | Admin | Everything in this manual |
 
@@ -146,8 +146,11 @@ A user can have more than one role. You cannot remove your own Admin role.
   <figcaption>A user's Roles tab: tick the roles, then Save roles</figcaption>
 </figure>
 
-!!! warning "Every office needs a Pitika"
-    If no active Pitika has a division in an office's province, staff who book a room there see **"No reviewer for this office yet."** Give someone in that province the Pitika role.
+!!! warning "Every site needs a Protocol"
+    If no active Protocol has a division in a site's province/city, staff who book a room there see **"No reviewer for this site yet."** Give someone in that province/city the Protocol role.
+
+!!! warning "Every Staff user needs a division"
+    A user with no division has no site, so **Find a room** shows no rooms and asks them to contact you. Giving the Staff role to a user with no division is refused: **"This role needs a division."** To list the Staff users who have no division, run `python -m scripts.list_staff_without_office` in the API project folder.
 
 ### Reset a forgotten password
 
@@ -167,14 +170,14 @@ Make the user inactive with the **Active** switch. They can no longer sign in, a
 
 ## 7.7.7 Bookings: See, Cancel or Decide
 
-**Bookings** lists every booking in every province. Use the search box and filters, including the province, to find one. Click a booking to open it.
+**Bookings** lists every booking in every province/city. Use the search box and filters, including the province/city, to find one. Click a booking to open it.
 
 The buttons at the bottom of the open booking depend on its status:
 
 - **Cancel booking:** cancels a booking that is not yet over. The room is free again, and the booker sees your reason when they open the booking.
-- **Approve** or **Reject:** decides a waiting booking as a backup reviewer. The box says **"You act for the room owner."** or **"You act for Pitika."**
+- **Approve** or **Reject:** decides a waiting booking as a backup reviewer. The box says **"You act for the room owner."** or **"You act for Protocol."**
     - A booking waiting for the **room owner**: you can always decide it.
-    - A booking waiting for the **Pitika**: you can decide it only when the room's province has no active Pitika. Otherwise only **Cancel booking** is shown.
+    - A booking waiting for the **Protocol**: you can decide it only when the room's province/city has no active Protocol. Otherwise only **Cancel booking** is shown.
 
 1. Click the button.
 2. Write a reason or note (optional).
@@ -196,4 +199,4 @@ Use the icons at the top of the open booking to download the calendar file or th
 
 ## 7.7.8 Food List and Room Availability
 
-These pages work as they do for the Pitika, for every province. See [7.3.7 Food List](user-manual-pitika.md#737-food-list) and [7.3.8 Room Availability](user-manual-pitika.md#738-room-availability).
+These pages work as they do for the Protocol, for every province/city. See [7.3.8 Food List](user-manual-protocol.md#738-food-list) and [7.3.9 Room Availability](user-manual-protocol.md#739-room-availability).
